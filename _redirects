@@ -34,3 +34,11 @@
 /guide/errors/        /guide/errors/index.html   200
 /dealers/sample       /dealers/sample.html      200
 /dealers/sample/      /dealers/sample.html      200
+/centers            /centers.html           200
+/centers/           /centers.html           200
+/terms              /terms.html             200
+/terms/             /terms.html             200
+/privacy            /privacy.html           200
+/privacy/           /privacy.html           200
+/refund             /refund.html            200
+/refund/            /refund.html            200

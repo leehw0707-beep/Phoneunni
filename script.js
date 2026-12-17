@@ -1076,3 +1076,169 @@
   render();
   window.setInterval(render, 30000);
 })();
+
+/* =========================================================
+   FINAL UPGRADE 2026-12-18
+   모바일 햄버거 메뉴 · 전국지점 검색/권역 탭
+   ========================================================= */
+
+/* ---------- 모바일 햄버거 메뉴 (<=1200px) ---------- */
+(function () {
+  'use strict';
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  if (!toggle || !menu) return;
+
+  var body = document.body;
+  var backdrop = null;
+
+  function ensureBackdrop() {
+    if (backdrop) return backdrop;
+    backdrop = document.createElement('div');
+    backdrop.className = 'mm-backdrop';
+    backdrop.hidden = true;
+    body.appendChild(backdrop);
+    backdrop.addEventListener('click', function () { close(false); });
+    return backdrop;
+  }
+
+  function isOpen() {
+    return toggle.getAttribute('aria-expanded') === 'true';
+  }
+
+  function open() {
+    menu.hidden = false;
+    menu.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', '메뉴 닫기');
+    body.classList.add('menu-open');
+    ensureBackdrop().hidden = false;
+  }
+
+  function close(returnFocus) {
+    if (!isOpen()) return;
+    menu.classList.remove('is-open');
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '메뉴 열기');
+    body.classList.remove('menu-open');
+    if (backdrop) backdrop.hidden = true;
+    if (returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function () {
+    if (isOpen()) close(false);
+    else open();
+  });
+
+  menu.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (a) close(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) close(true);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!isOpen()) return;
+    if (menu.contains(e.target) || toggle.contains(e.target)) return;
+    close(false);
+  });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      if (window.innerWidth > 1200) close(false);
+    }, 120);
+  });
+})();
+
+/* ---------- 전국지점 검색 · 권역 탭 ---------- */
+(function () {
+  'use strict';
+  var grid = document.getElementById('ctGrid');
+  if (!grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.ct-card'));
+  var input = document.getElementById('ctQuery');
+  var clearBtn = document.getElementById('ctClear');
+  var countEl = document.getElementById('ctCount');
+  var emptyEl = document.getElementById('ctEmpty');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ct-tab'));
+  var total = cards.length;
+  var state = { group: 'all', q: '' };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, '');
+  }
+
+  function label(el) {
+    return el.getAttribute('data-group');
+  }
+
+  function render() {
+    var q = norm(state.q);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var groupOk = state.group === 'all' || card.getAttribute('data-group') === state.group;
+      var qOk = !q || norm(card.getAttribute('data-search')).indexOf(q) > -1;
+      var ok = groupOk && qOk;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+
+    if (countEl) {
+      if (!q && state.group === 'all') {
+        countEl.innerHTML = '전체 <b>' + total + '</b>곳';
+      } else if (q) {
+        countEl.innerHTML = '검색 결과 <b>' + shown + '</b>곳 <span style="font-weight:600">/ 전체 ' + total + '곳</span>';
+      } else {
+        countEl.innerHTML = '이 권역 <b>' + shown + '</b>곳 <span style="font-weight:600">/ 전체 ' + total + '곳</span>';
+      }
+    }
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    if (clearBtn) clearBtn.hidden = !state.q;
+    void label;
+  }
+
+  if (input) {
+    input.addEventListener('input', function () {
+      state.q = input.value;
+      render();
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        state.q = '';
+        input.value = '';
+        render();
+      }
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      state.q = '';
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      render();
+    });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      state.group = tab.getAttribute('data-group');
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  render();
+})();
