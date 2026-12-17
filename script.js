@@ -462,4 +462,183 @@
       showStep(0);
     });
   })();
+
+  /* ---------- 개통 자격진단 신청 폼 (index #apply) ---------- */
+  (function initApply() {
+    var form = document.getElementById('applyForm');
+    if (!form) return;
+
+    var SMS_BASE = 'sms:01056254465?body=';
+    var preview = document.getElementById('applyPreview');
+    var copyBtn = document.getElementById('applyCopy');
+    var copyState = document.getElementById('applyCopyState');
+    var smsLinks = document.querySelectorAll('[data-apply-sms]');
+
+    function fieldValue(key) {
+      var el = form.querySelector('[data-apply="' + key + '"]');
+      return el ? String(el.value || '').trim() : '';
+    }
+
+    function timeValue() {
+      var picked = form.querySelector('input[name="aptime"]:checked');
+      return picked ? picked.value : '';
+    }
+
+    function buildBody() {
+      return [
+        '[개통언니 개통 자격진단]',
+        '이름: ' + fieldValue('name'),
+        '지역: ' + fieldValue('area'),
+        '현재 통신사: ' + fieldValue('telco'),
+        '간편인증서: ' + fieldValue('cert'),
+        '엠세이퍼 가입제한: ' + fieldValue('msafer'),
+        '미납·스패머: ' + fieldValue('unpaid'),
+        '희망 시간: ' + timeValue()
+      ].join('\n');
+    }
+
+    function render() {
+      var body = buildBody();
+      var href = SMS_BASE + encodeURIComponent(body);
+      Array.prototype.forEach.call(smsLinks, function (a) { a.setAttribute('href', href); });
+      if (preview) preview.textContent = body;
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    render();
+
+    if (copyBtn) {
+      function say(msg, ok) {
+        if (!copyState) return;
+        copyState.textContent = msg;
+        copyState.classList.toggle('is-ok', !!ok);
+      }
+
+      function legacyCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      copyBtn.addEventListener('click', function () {
+        var text = buildBody();
+        var done = function () {
+          say('복사했어요. 문자나 카톡에 붙여넣으면 돼요.', true);
+          window.setTimeout(function () {
+            say('비어 있는 칸은 그대로 두셔도 돼요. 문자에서 채워 보내시면 됩니다.', false);
+          }, 3200);
+        };
+        var fail = function () {
+          if (legacyCopy(text)) {
+            done();
+          } else {
+            say('복사가 안 됐어요. 오른쪽 요약을 길게 눌러 직접 복사해 주세요.', false);
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fail);
+        } else {
+          fail();
+        }
+      });
+    }
+  })();
+
+  /* ---------- 파트너 예상 수입 시뮬레이터 (partner #sim) ---------- */
+  (function initSim() {
+    var count = document.getElementById('simCount');
+    if (!count) return;
+
+    var charge = document.getElementById('simCharge');
+    var rate = document.getElementById('simRate');
+    var outCount = document.getElementById('simCountOut');
+    var outCharge = document.getElementById('simChargeOut');
+    var outRate = document.getElementById('simRateOut');
+    var big = document.getElementById('simBig');
+    var sub = document.getElementById('simSub');
+    var rows = document.getElementById('simRows');
+    var bars = document.getElementById('simBars');
+
+    var MONTHS = [1, 12, 24, 36];
+
+    function won(n) {
+      return Math.round(n).toLocaleString('ko-KR');
+    }
+
+    function manwon(n) {
+      var v = n / 10000;
+      return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10) + '만';
+    }
+
+    function paint(el) {
+      var min = Number(el.min) || 0;
+      var max = Number(el.max) || 100;
+      var pct = ((Number(el.value) - min) / (max - min)) * 100;
+      el.style.setProperty('--p', Math.max(0, Math.min(100, pct)) + '%');
+    }
+
+    function render() {
+      var n = Number(count.value);
+      var c = Number(charge.value);
+      var r = Number(rate.value) / 100;
+      var monthlyCharge = n * c;
+
+      if (outCount) outCount.textContent = n + '건';
+      if (outCharge) outCharge.textContent = won(c) + '원';
+      if (outRate) outRate.textContent = (Number(rate.value) % 1 === 0 ? Number(rate.value) : Number(rate.value).toFixed(1)) + '%';
+
+      var data = MONTHS.map(function (m) {
+        var lines = n * m;
+        var monthly = lines * c * r;
+        var total = r * c * n * (m * (m + 1) / 2);
+        return { m: m, lines: lines, monthly: monthly, total: total };
+      });
+
+      var at12 = data[1];
+      if (big) big.textContent = won(at12.monthly);
+      if (sub) {
+        sub.textContent = '매월 ' + n + '건 × ' + won(c) + '원 = 월 충전 ' + won(monthlyCharge) +
+          '원 → 정산율 ' + (Number(rate.value) % 1 === 0 ? Number(rate.value) : Number(rate.value).toFixed(1)) +
+          '% 가정 · 36개월 누적 ' + won(data[3].total) + '원';
+      }
+
+      if (rows) {
+        rows.innerHTML = data.map(function (d) {
+          return '<tr><th scope="row">' + d.m + '개월</th><td>' + won(d.lines) + '회선</td><td>' +
+            won(d.monthly) + '원</td><td>' + won(d.total) + '원</td></tr>';
+        }).join('');
+      }
+
+      if (bars) {
+        var max = data[3].monthly || 1;
+        bars.innerHTML = data.map(function (d) {
+          var h = Math.max(3, (d.monthly / max) * 100);
+          return '<li><span class="sim-bar-val">' + manwon(d.monthly) + '</span>' +
+            '<span class="sim-bar-track"><i style="height:' + h.toFixed(1) + '%"></i></span>' +
+            '<span class="sim-bar-label">' + d.m + '개월</span></li>';
+        }).join('');
+      }
+
+      paint(count);
+      paint(charge);
+      paint(rate);
+    }
+
+    [count, charge, rate].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    render();
+  })();
 })();

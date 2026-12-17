@@ -86,6 +86,7 @@
       <a href="#pillars">3가지 축</a>
       <a href="#support">지원 범위</a>
       <a href="#cost">비용 구조</a>
+      <a href="#sim">수입 계산</a>
       <a href="#faq">FAQ</a>
       <a href="blog.html">매거진</a>
     </nav>
@@ -535,11 +536,98 @@
   </div>
 </section>
 
-<!-- ============ 07 FAQ ============ -->
+<!-- ============ 07 예상 수입 시뮬레이터 ============ -->
+<section class="section section-sim" id="sim">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">07 · INCOME SIMULATOR</p>
+      <h2>내 조건이면 월 얼마나 될까</h2>
+      <p class="section-sub">월 개통 건수와 평균 충전액을 <strong>슬라이더로 직접 움직여</strong> 보세요. 1·12·24·36개월 예상치가 바로 계산돼요. <b>가정치 시뮬레이션</b>이고, 실제 정산율·프로모션은 본사·센터 정책 기준이에요.</p>
+    </div>
+
+    <div class="sim-layout">
+      <div class="sim-controls">
+        <div class="sim-row">
+          <div class="sim-row-head">
+            <label for="simCount">월 개통 건수</label>
+            <output id="simCountOut" for="simCount">20건</output>
+          </div>
+          <input type="range" id="simCount" min="1" max="100" step="1" value="20" aria-describedby="simAssume" />
+          <div class="sim-scale" aria-hidden="true"><span>1건</span><span>100건</span></div>
+        </div>
+
+        <div class="sim-row">
+          <div class="sim-row-head">
+            <label for="simCharge">평균 월 충전액</label>
+            <output id="simChargeOut" for="simCharge">30,000원</output>
+          </div>
+          <input type="range" id="simCharge" min="12100" max="50000" step="100" value="30000" aria-describedby="simAssume" />
+          <div class="sim-scale" aria-hidden="true"><span>12,100원</span><span>50,000원</span></div>
+        </div>
+
+        <div class="sim-row sim-row-fine">
+          <div class="sim-row-head">
+            <label for="simRate">가정 정산율</label>
+            <output id="simRateOut" for="simRate">8%</output>
+          </div>
+          <input type="range" id="simRate" min="3" max="15" step="0.5" value="8" aria-describedby="simAssume" />
+          <div class="sim-scale" aria-hidden="true"><span>3%</span><span>15%</span></div>
+        </div>
+
+        <p class="sim-assume" id="simAssume">매월 같은 건수로 개통하고, 개통한 고객이 <b>계속 같은 금액을 충전</b>한다고 가정했어요. 정산율은 계산을 위한 임의 가정값이라 실제 계약·구간 기준과 달라요. 해지·미충전이 있으면 실제는 더 낮아요.</p>
+      </div>
+
+      <div class="sim-result">
+        <p class="sim-result-label">1년(12개월) 뒤 · 월 예상 수입</p>
+        <p class="sim-big"><strong id="simBig">576,000</strong><em>원</em></p>
+        <p class="sim-sub" id="simSub">매월 20건 × 30,000원 = 월 충전 600,000원 → 정산율 8% 가정</p>
+
+        <ul class="sim-bars" id="simBars" aria-hidden="true">
+          <li><span class="sim-bar-val">4.8만</span><span class="sim-bar-track"><i style="height:3%"></i></span><span class="sim-bar-label">1개월</span></li>
+          <li><span class="sim-bar-val">57.6만</span><span class="sim-bar-track"><i style="height:33.3%"></i></span><span class="sim-bar-label">12개월</span></li>
+          <li><span class="sim-bar-val">115.2만</span><span class="sim-bar-track"><i style="height:66.7%"></i></span><span class="sim-bar-label">24개월</span></li>
+          <li><span class="sim-bar-val">172.8만</span><span class="sim-bar-track"><i style="height:100%"></i></span><span class="sim-bar-label">36개월</span></li>
+        </ul>
+
+        <div class="sim-table-wrap">
+          <table class="sim-table">
+            <caption class="sr-only">기간별 예상 수입 시뮬레이션 (월 예상 수입은 해당 월의 정산 예상액, 누적 예상 수입은 1개월차부터 그 달까지의 합)</caption>
+            <thead>
+              <tr>
+                <th scope="col">기간</th>
+                <th scope="col">누적 회선</th>
+                <th scope="col">월 예상 수입</th>
+                <th scope="col">누적 예상 수입</th>
+              </tr>
+            </thead>
+            <tbody id="simRows">
+              <tr><th scope="row">1개월</th><td>20회선</td><td>48,000원</td><td>48,000원</td></tr>
+              <tr><th scope="row">12개월</th><td>240회선</td><td>576,000원</td><td>3,744,000원</td></tr>
+              <tr><th scope="row">24개월</th><td>480회선</td><td>1,152,000원</td><td>14,400,000원</td></tr>
+              <tr><th scope="row">36개월</th><td>720회선</td><td>1,728,000원</td><td>31,968,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sim-note">가정치 시뮬레이션입니다. 실제 정산율·프로모션·구간 기준은 본사·센터 정책에 따르고, 초기 진입 116만 원은 위 숫자에 포함되지 않았어요. <b>어떤 수익도 보장하지 않습니다.</b></p>
+      </div>
+    </div>
+
+    <div class="how-cta sim-cta reveal">
+      <div>
+        <strong>내 조건이면 어떤 구간에 들어가는지 궁금하시면</strong>
+        <p>정산 구간과 프로모션은 계약 전에 서면으로 확인할 수 있어요. 숫자만 보지 말고 조건까지 같이 보세요.</p>
+      </div>
+      <a class="btn btn-primary" href="https://pf.kakao.com/_gTDxmX/chat" target="_blank" rel="noopener">카톡에 '창업 문의' 남기기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 FAQ ============ -->
 <section class="section section-faq" id="faq">
   <div class="wrap faq-wrap">
     <div class="section-head">
-      <p class="eyebrow">07 · FAQ</p>
+      <p class="eyebrow">08 · FAQ</p>
       <h2>알아보는 단계에서 많이 묻는 것</h2>
       <p class="section-sub">비용을 결정하기 전에 <strong>충분히 물어보세요.</strong> 여기 없는 건 카톡으로 남겨주시면 하나씩 답해드려요.</p>
     </div>
