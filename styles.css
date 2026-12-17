@@ -2311,13 +2311,6 @@ b,strong{font-weight:700}
   border: 1px solid var(--line);
 }
 .gmeta span:first-child { color: var(--navy); font-weight: 800; }
-.gmeta span + span::before {
-  content: "";
-  width: 4px; height: 4px; border-radius: 50%;
-  background: var(--coral-soft);
-  opacity: .6;
-  margin-right: 2px;
-}
 
 /* ---------- 결론부터 박스 (파란) ---------- */
 .section-gconclusion {
@@ -2840,13 +2833,6 @@ b,strong{font-weight:700}
   border: 1px solid var(--line);
 }
 .gmeta span:first-child { color: var(--navy); font-weight: 800; }
-.gmeta span + span::before {
-  content: "";
-  width: 4px; height: 4px; border-radius: 50%;
-  background: var(--coral-soft);
-  opacity: .6;
-  margin-right: 2px;
-}
 
 /* ---------- 결론부터 박스 (파란) ---------- */
 .section-gconclusion {
@@ -3017,6 +3003,8 @@ br.pc { display: inline; }
 }
 .plan-count { font-size: 13.5px; color: var(--navy-soft); font-weight: 700; }
 .plan-count b { color: var(--coral-ink); font-size: 16px; }
+.plan-confirm { font-size: 12px; color: var(--muted-2); }
+.plan-confirm b { color: var(--navy-soft); }
 .filter-reset {
   border: 0; background: none; cursor: pointer;
   font-size: 13px; font-weight: 700; color: var(--muted-2);
