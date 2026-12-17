@@ -56,16 +56,14 @@
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#diag">10초 진단</a>
-      <a href="#apply">자격진단</a>
-      <a href="#check">준비물 체크</a>
-      <a href="#usim">유심 가이드</a>
-      <a href="#plans">요금제</a>
-      <a href="#how">개통 절차</a>
-      <a href="#regions">거점 지역</a>
-      <a href="#faq">FAQ</a>
+      <a href="plans.html">요금제</a>
+      <a href="index.html#apply">개통 자격진단</a>
+      <a href="guide/self-open.html">셀프개통 13단계</a>
+      <a href="guide/errors/index.html">오류해결</a>
+      <a href="index.html#usim">유심 가이드</a>
+      <a href="index.html#regions">거점 지역</a>
       <a href="blog.html">매거진</a>
-      <a class="nav-partner" href="partner.html">파트너</a>
+      <a class="nav-partner" href="partner.html">창업·제휴</a>
     </nav>
 
     <div class="header-cta">
@@ -314,6 +312,12 @@
               </select>
             </span>
           </label>
+        </div>
+
+        <div class="apply-plan" id="applyPlan" hidden>
+          <span class="apply-plan-label">선택한 요금제</span>
+          <strong id="applyPlanName"></strong>
+          <button type="button" class="apply-plan-clear" id="applyPlanClear">지우기</button>
         </div>
 
         <fieldset class="field-time">
@@ -587,7 +591,7 @@
     <div class="section-head">
       <p class="eyebrow">RATE PLANS</p>
       <h2>많이 고르는 요금제만 먼저</h2>
-      <p class="section-sub">2026년 12월 12일 앤텔레콤 공식 판매점 페이지에서 확인한 요금제 중, 상담에서 자주 나오는 것만 골랐어요. 전체 목록은 공식 페이지에서 볼 수 있어요.</p>
+      <p class="section-sub">상담에서 자주 나오는 것만 먼저 골랐어요. <strong>전체 78종</strong>은 요금제 페이지에서 망·선불/후불·데이터로 걸러 볼 수 있습니다.</p>
     </div>
 
     <div class="tabs tabs-plans" role="tablist" aria-label="통신망 선택">
@@ -856,8 +860,11 @@
     </div>
 
     <div class="plan-foot">
-      <p>* 2026년 12월 12일 <a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">앤텔레콤 인증 온라인 판매점(새봄통신)</a> 페이지에서 확인한 K망 63종·L망 15종 중 일부예요. 요금·제공량·프로모션은 가입 시점과 심사 결과에 따라 달라질 수 있으니, 접수 전에 공식 페이지에서 한 번 더 확인해 주세요.</p>
-      <a class="btn btn-outline" href="https://www.n-telecom.co.kr/saebom/view/plan/phone_plan.aspx" target="_blank" rel="noopener">전체 요금제 보기 <span aria-hidden="true">→</span></a>
+      <p>* 2026년 12월 18일 <a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">앤텔레콤 인증 온라인 판매점(새봄통신)</a> 페이지에서 확인한 K망 63종·L망 15종 중 자주 나가는 것만 골랐어요. 요금·제공량·프로모션은 가입 시점과 심사 결과에 따라 달라질 수 있습니다.</p>
+      <div class="plan-foot-cta">
+        <a class="btn btn-primary" href="plans.html">요금제 78종 전체 보기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="https://www.n-telecom.co.kr/saebom/view/plan/phone_plan.aspx" target="_blank" rel="noopener">앤텔레콤 공식 페이지</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1142,6 +1149,9 @@
         <li><a href="https://www.n-telecom.co.kr/saebom" target="_blank" rel="noopener">비대면 개통 페이지</a></li>
         <li><a href="sms:01056254465?body=%5B%EA%B0%9C%ED%86%B5%EC%96%B8%EB%8B%88%20%EA%B0%9C%ED%86%B5%C2%B7%EC%83%81%EB%8B%B4%20%EC%98%88%EC%95%BD%5D%0A%EC%9D%B4%EB%A6%84%3A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%28%EC%8B%A0%EA%B7%9C%2F%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99%2F%EB%AF%B8%EB%82%A9%C2%B7%EC%A0%95%EC%A7%80%29%3A%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%3A">문자 010-5625-4465</a></li>
         <li><a href="blog.html">개통언니 매거진</a></li>
+        <li><a href="plans.html">요금제 전체 보기</a></li>
+        <li><a href="guide/errors/index.html">개통실패 해결 20종</a></li>
+        <li><a href="guide/self-open.html">셀프개통 13단계</a></li>
         <li><a href="partner.html">창업·파트너 안내</a></li>
         <li><a href="https://blog.naver.com/phoneunni" target="_blank" rel="noopener">블로그</a></li>
       </ul>

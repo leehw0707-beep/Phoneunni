@@ -473,6 +473,10 @@
     var copyBtn = document.getElementById('applyCopy');
     var copyState = document.getElementById('applyCopyState');
     var smsLinks = document.querySelectorAll('[data-apply-sms]');
+    var planBox = document.getElementById('applyPlan');
+    var planNameEl = document.getElementById('applyPlanName');
+    var planClear = document.getElementById('applyPlanClear');
+    var planValue = '';
 
     function fieldValue(key) {
       var el = form.querySelector('[data-apply="' + key + '"]');
@@ -489,6 +493,7 @@
         '[개통언니 개통 자격진단]',
         '이름: ' + fieldValue('name'),
         '지역: ' + fieldValue('area'),
+        '희망 요금제: ' + planValue,
         '현재 통신사: ' + fieldValue('telco'),
         '간편인증서: ' + fieldValue('cert'),
         '엠세이퍼 가입제한: ' + fieldValue('msafer'),
@@ -507,6 +512,48 @@
     form.addEventListener('input', render);
     form.addEventListener('change', render);
     render();
+
+    /* ---------- /plans 에서 넘어온 요금제 이름을 문자 본문에 넣습니다 (#apply?plan=…) ---------- */
+    function setPlan(name) {
+      planValue = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (planNameEl) planNameEl.textContent = planValue;
+      if (planBox) planBox.hidden = !planValue;
+      render();
+    }
+
+    function planFromUrl() {
+      var raw = '';
+      var hash = String(location.hash || '').replace(/^#/, '');
+      var qs = hash.indexOf('?') > -1 ? hash.slice(hash.indexOf('?') + 1) : '';
+      if (!qs && location.search) qs = location.search.replace(/^\?/, '');
+      if (!qs) return '';
+      qs.split('&').forEach(function (pair) {
+        var kv = pair.split('=');
+        if (kv[0] === 'plan') {
+          try { raw = decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')); } catch (e) { raw = kv[1] || ''; }
+        }
+      });
+      return raw;
+    }
+
+    var incoming = planFromUrl();
+    if (incoming) {
+      setPlan(incoming);
+      var target = document.getElementById('apply');
+      if (target) {
+        window.setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    }
+
+    if (planClear) {
+      planClear.addEventListener('click', function () {
+        setPlan('');
+        var name = document.getElementById('apName');
+        if (name) name.focus();
+      });
+    }
 
     if (copyBtn) {
       function say(msg, ok) {
@@ -676,4 +723,356 @@
     });
     render();
   })();
+})();
+
+/* =========================================================
+   2026-12-18 추가 — /plans 요금제 3단 필터
+   .plan-filter 의 [data-filter] 버튼 × #planGrid[data-net|data-pay|data-bucket]
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('.plan-filter');
+  var grid = document.getElementById('planGrid');
+  if (!root || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.plan-card'));
+  var countEl = document.getElementById('planCount');
+  var emptyEl = document.getElementById('planEmpty');
+  var resetEl = document.getElementById('planReset');
+  var groups = Array.prototype.slice.call(root.querySelectorAll('[data-filter]'));
+  var state = { net: 'all', pay: 'all', bucket: 'all' };
+
+  function render() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = (state.net === 'all' || card.dataset.net === state.net) &&
+        (state.pay === 'all' || card.dataset.pay === state.pay) &&
+        (state.bucket === 'all' || card.dataset.bucket === state.bucket);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (countEl) {
+      countEl.innerHTML = '조건에 맞는 요금제 <b>' + shown + '</b>종 / 전체 ' + cards.length + '종';
+    }
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+  }
+
+  groups.forEach(function (group) {
+    var key = group.getAttribute('data-filter');
+    var buttons = Array.prototype.slice.call(group.querySelectorAll('.fchip'));
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state[key] = btn.getAttribute('data-value');
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+  });
+
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      state = { net: 'all', pay: 'all', bucket: 'all' };
+      groups.forEach(function (group) {
+        Array.prototype.slice.call(group.querySelectorAll('.fchip')).forEach(function (b, i) {
+          var on = b.getAttribute('data-value') === 'all';
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+      render();
+    });
+  }
+
+  render();
+})();
+
+/* =========================================================
+   2026-12-18 추가 — /guide/errors 오류 검색 · 카테고리 탭
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var grid = document.getElementById('ecGrid');
+  if (!grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.ec-card'));
+  var input = document.getElementById('ecQuery');
+  var clearBtn = document.getElementById('ecClear');
+  var countEl = document.getElementById('ecCount');
+  var emptyEl = document.getElementById('ecEmpty');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.etab'));
+  var quicks = Array.prototype.slice.call(document.querySelectorAll('.eq'));
+  var state = { cat: 'all', q: '' };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, '');
+  }
+
+  function render() {
+    var q = norm(state.q);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var catOk = state.cat === 'all' || card.getAttribute('data-cat') === state.cat;
+      var qOk = !q || norm(card.getAttribute('data-search')).indexOf(q) > -1;
+      var ok = catOk && qOk;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (countEl) {
+      if (!q && state.cat === 'all') {
+        countEl.hidden = true;
+        countEl.innerHTML = '';
+      } else {
+        countEl.hidden = false;
+        countEl.innerHTML = q
+          ? '검색 결과 <b>' + shown + '</b>개'
+          : '이 분류 <b>' + shown + '</b>개';
+      }
+    }
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    if (clearBtn) clearBtn.hidden = !state.q;
+  }
+
+  if (input) {
+    input.addEventListener('input', function () {
+      state.q = input.value;
+      quicks.forEach(function (b) { b.classList.remove('is-on'); });
+      render();
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      state.q = '';
+      if (input) { input.value = ''; input.focus(); }
+      quicks.forEach(function (b) { b.classList.remove('is-on'); });
+      render();
+    });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      state.cat = tab.getAttribute('data-cat');
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  quicks.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var q = btn.getAttribute('data-q');
+      var same = btn.classList.contains('is-on');
+      quicks.forEach(function (b) { b.classList.remove('is-on'); });
+      if (same) {
+        state.q = '';
+        if (input) input.value = '';
+      } else {
+        btn.classList.add('is-on');
+        state.q = q;
+        if (input) input.value = q;
+      }
+      render();
+    });
+  });
+
+  render();
+})();
+
+/* =========================================================
+   2026-12-18 추가 — /dealers/sample 파트너 복제 데모
+   이름·지역·번호를 넣으면 미리보기와 sms: 링크가 즉시 바뀝니다.
+   입력값은 서버로 보내지 않습니다.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-dealer-demo]');
+  if (!root) return;
+
+  var nameEl = root.querySelector('[data-dl-name]');
+  var regionEl = root.querySelector('[data-dl-region]');
+  var phoneEl = root.querySelector('[data-dl-phone]');
+  var brandEl = root.querySelector('[data-dl-brand]');
+  var nameOuts = root.querySelectorAll('[data-dl-name-out], [data-dl-name-out2]');
+  var regionOuts = root.querySelectorAll('[data-dl-region-out], [data-dl-region-out2]');
+  var smsEl = root.querySelector('[data-dl-sms]');
+  var fillBtn = root.querySelector('[data-dl-fill]');
+  var resetBtn = root.querySelector('[data-dl-reset]');
+
+  var DEFAULT_TEL = '01056254465';
+
+  function clean(value, max) {
+    return (value || '').replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+
+  function digitsOf(value) {
+    return (value || '').replace(/[^0-9]/g, '').slice(0, 11);
+  }
+
+  function brandOf(name) {
+    if (!name) return '○○통신';
+    return /(통신|텔레콤|모바일|폰)$/.test(name) ? name : name + '통신';
+  }
+
+  function render() {
+    var name = clean(nameEl.value, 12);
+    var region = clean(regionEl.value, 16);
+    var tel = digitsOf(phoneEl.value);
+    var useTel = tel.length >= 10 ? tel : DEFAULT_TEL;
+
+    if (brandEl) brandEl.textContent = brandOf(name);
+
+    Array.prototype.forEach.call(nameOuts, function (el) {
+      el.textContent = name || '○○○';
+    });
+    Array.prototype.forEach.call(regionOuts, function (el) {
+      el.textContent = region || '○○';
+    });
+
+    if (smsEl) {
+      var body = '[개통언니 개통예약]\n' +
+        '지역:' + region + '\n' +
+        '방식(셀프/방문):\n' +
+        '통신망(KT/LG):';
+      smsEl.setAttribute('href', 'sms:' + useTel + '?body=' + encodeURIComponent(body));
+      smsEl.textContent = tel.length >= 10 ? '📱 문자로 개통예약' : '📱 문자로 개통예약 (번호 입력 전)';
+    }
+  }
+
+  function formatPhone() {
+    var d = digitsOf(phoneEl.value);
+    if (d.length === 11) phoneEl.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    else if (d.length === 10) phoneEl.value = d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+  }
+
+  [nameEl, regionEl, phoneEl].forEach(function (el) {
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+  phoneEl.addEventListener('blur', function () {
+    formatPhone();
+    render();
+  });
+
+  if (fillBtn) {
+    fillBtn.addEventListener('click', function () {
+      nameEl.value = '행복';
+      regionEl.value = '파주 금촌';
+      phoneEl.value = '010-1234-5678';
+      render();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      nameEl.value = '';
+      regionEl.value = '';
+      phoneEl.value = '';
+      render();
+    });
+  }
+
+  render();
+})();
+
+/* =========================================================
+   2026-12-18 추가 — /guide/self-open 지금 접수 가능 여부
+   기준: 신규 08:00~21:50 / 번호이동 월~토 10:00~19:50 (개통 화면 안내)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var card = document.querySelector('[data-open-clock]');
+  if (!card) return;
+
+  var stateEl = card.querySelector('[data-live-state]');
+  var subEl = card.querySelector('[data-live-sub]');
+  var newEl = document.getElementById('liveNew');
+  var moveEl = document.getElementById('liveMove');
+
+  var NEW_OPEN = 8 * 60;
+  var NEW_CLOSE = 21 * 60 + 50;
+  var MOVE_OPEN = 10 * 60;
+  var MOVE_CLOSE = 19 * 60 + 50;
+
+  function pad(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function inRange(t, from, to) {
+    return t >= from && t < to;
+  }
+
+  function setRow(li, ok, from, to) {
+    if (!li) return;
+    var strong = li.querySelector('strong');
+    if (!strong) return;
+    strong.textContent = pad(Math.floor(from / 60)) + ':' + pad(from % 60) +
+      ' ~ ' + pad(Math.floor(to / 60)) + ':' + pad(to % 60);
+    strong.classList.toggle('sg-ok', ok);
+    strong.classList.toggle('sg-no', !ok);
+  }
+
+  function kstParts() {
+    try {
+      var fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', hour12: false,
+        weekday: 'short', hour: '2-digit', minute: '2-digit'
+      });
+      var bag = {};
+      fmt.formatToParts(new Date()).forEach(function (part) {
+        bag[part.type] = part.value;
+      });
+      var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      var hour = parseInt(bag.hour, 10) % 24;
+      return { t: hour * 60 + parseInt(bag.minute, 10), day: days[bag.weekday] };
+    } catch (e) {
+      var d = new Date();
+      return { t: d.getHours() * 60 + d.getMinutes(), day: d.getDay() };
+    }
+  }
+
+  function render() {
+    var parts = kstParts();
+    var t = parts.t;
+    var day = parts.day;
+    var okNew = inRange(t, NEW_OPEN, NEW_CLOSE);
+    var okMove = inRange(t, MOVE_OPEN, MOVE_CLOSE) && day !== 0;
+
+    setRow(newEl, okNew, NEW_OPEN, NEW_CLOSE);
+    setRow(moveEl, okMove, MOVE_OPEN, MOVE_CLOSE);
+
+    if (stateEl) {
+      stateEl.textContent = (okNew || okMove) ? '지금 접수 가능' : '지금은 접수 시간 아님';
+      stateEl.classList.toggle('is-closed', !(okNew || okMove));
+    }
+
+    if (subEl) {
+      var msg;
+      if (okNew && okMove) {
+        msg = '지금 시각 기준 신규개통·번호이동 모두 접수 가능합니다.';
+      } else if (okNew && day === 0) {
+        msg = '일요일은 번호이동 접수가 없습니다. 지금은 신규개통만 접수됩니다.';
+      } else if (okNew) {
+        msg = '지금은 신규개통만 접수됩니다. 번호이동은 10:00부터 접수됩니다.';
+      } else if (t < NEW_OPEN) {
+        msg = '지금은 접수 시간이 아닙니다. 신규개통은 오늘 08:00부터 접수됩니다.';
+      } else {
+        msg = '지금은 접수 시간이 아닙니다. 신규개통은 내일 08:00부터 접수됩니다.';
+      }
+      subEl.textContent = msg + ' (한국 시간 기준 · 문자·카톡 상담은 시간과 상관없이 접수됩니다.)';
+    }
+  }
+
+  render();
+  window.setInterval(render, 30000);
 })();
