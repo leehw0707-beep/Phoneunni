@@ -574,19 +574,29 @@
           <div class="sim-scale" aria-hidden="true"><span>3%</span><span>15%</span></div>
         </div>
 
-        <p class="sim-assume" id="simAssume">매월 같은 건수로 개통하고, 개통한 고객이 <b>계속 같은 금액을 충전</b>한다고 가정했어요. 정산율은 계산을 위한 임의 가정값이라 실제 계약·구간 기준과 달라요. 해지·미충전이 있으면 실제는 더 낮아요.</p>
+        <div class="sim-row sim-row-fine">
+          <div class="sim-row-head">
+            <label for="simKeep">월 유지율</label>
+            <output id="simKeepOut" for="simKeep">85%</output>
+          </div>
+          <input type="range" id="simKeep" min="70" max="100" step="1" value="85" aria-describedby="simAssume" />
+          <div class="sim-scale" aria-hidden="true"><span>70%</span><span>100%</span></div>
+        </div>
+
+        <p class="sim-assume" id="simAssume">매월 같은 건수로 개통하고, 개통한 고객이 <b>계속 같은 금액을 충전</b>한다고 가정했어요. 정산율·유지율은 계산을 위한 임의 가정값이라 실제 계약·구간 기준과 달라요. 해지는 유지율로 반영해서, 회선은 유지되는 만큼만 쌓입니다.</p>
       </div>
 
       <div class="sim-result">
         <p class="sim-result-label">1년(12개월) 뒤 · 월 예상 수입</p>
-        <p class="sim-big"><strong id="simBig">576,000</strong><em>원</em></p>
-        <p class="sim-sub" id="simSub">매월 20건 × 30,000원 = 월 충전 600,000원 → 정산율 8% 가정</p>
+        <p class="sim-big"><strong id="simBig">274,483</strong><em>원</em></p>
+        <p class="sim-sub" id="simSub">매월 20건 × 30,000원 = 월 충전 600,000원 → 정산율 8% · 유지율 85% 가정</p>
+        <p class="sim-payback" id="simPayback">초기 진입 116만 원은 <b>8개월차</b>에 회수되는 계산이에요 (누적 1,240,783원)</p>
 
         <ul class="sim-bars" id="simBars" aria-hidden="true">
-          <li><span class="sim-bar-val">4.8만</span><span class="sim-bar-track"><i style="height:3%"></i></span><span class="sim-bar-label">1개월</span></li>
-          <li><span class="sim-bar-val">57.6만</span><span class="sim-bar-track"><i style="height:33.3%"></i></span><span class="sim-bar-label">12개월</span></li>
-          <li><span class="sim-bar-val">115.2만</span><span class="sim-bar-track"><i style="height:66.7%"></i></span><span class="sim-bar-label">24개월</span></li>
-          <li><span class="sim-bar-val">172.8만</span><span class="sim-bar-track"><i style="height:100%"></i></span><span class="sim-bar-label">36개월</span></li>
+          <li><span class="sim-bar-val">4.8만</span><span class="sim-bar-track"><i style="height:15%"></i></span><span class="sim-bar-label">1개월</span></li>
+          <li><span class="sim-bar-val">27.4만</span><span class="sim-bar-track"><i style="height:86%"></i></span><span class="sim-bar-label">12개월</span></li>
+          <li><span class="sim-bar-val">31.4만</span><span class="sim-bar-track"><i style="height:98.2%"></i></span><span class="sim-bar-label">24개월</span></li>
+          <li><span class="sim-bar-val">31.9만</span><span class="sim-bar-track"><i style="height:100%"></i></span><span class="sim-bar-label">36개월</span></li>
         </ul>
 
         <div class="sim-table-wrap">
@@ -602,9 +612,9 @@
             </thead>
             <tbody id="simRows">
               <tr><th scope="row">1개월</th><td>20회선</td><td>48,000원</td><td>48,000원</td></tr>
-              <tr><th scope="row">12개월</th><td>240회선</td><td>576,000원</td><td>3,744,000원</td></tr>
-              <tr><th scope="row">24개월</th><td>480회선</td><td>1,152,000원</td><td>14,400,000원</td></tr>
-              <tr><th scope="row">36개월</th><td>720회선</td><td>1,728,000원</td><td>31,968,000원</td></tr>
+              <tr><th scope="row">12개월</th><td>114회선</td><td>274,483원</td><td>2,284,598원</td></tr>
+              <tr><th scope="row">24개월</th><td>131회선</td><td>313,526원</td><td>5,903,355원</td></tr>
+              <tr><th scope="row">36개월</th><td>133회선</td><td>319,079원</td><td>9,711,885원</td></tr>
             </tbody>
           </table>
         </div>

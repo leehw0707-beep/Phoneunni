@@ -561,15 +561,20 @@
 
     var charge = document.getElementById('simCharge');
     var rate = document.getElementById('simRate');
+    var keep = document.getElementById('simKeep');
     var outCount = document.getElementById('simCountOut');
     var outCharge = document.getElementById('simChargeOut');
     var outRate = document.getElementById('simRateOut');
+    var outKeep = document.getElementById('simKeepOut');
     var big = document.getElementById('simBig');
     var sub = document.getElementById('simSub');
+    var payback = document.getElementById('simPayback');
     var rows = document.getElementById('simRows');
     var bars = document.getElementById('simBars');
 
     var MONTHS = [1, 12, 24, 36];
+    var ENTRY = 1160000;      /* 초기 진입 116만 원 */
+    var HORIZON = 60;         /* 회수 시점 탐색 상한 */
 
     function won(n) {
       return Math.round(n).toLocaleString('ko-KR');
@@ -580,6 +585,11 @@
       return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10) + '만';
     }
 
+    function pctText(el) {
+      var v = Number(el.value);
+      return (v % 1 === 0 ? v : v.toFixed(1)) + '%';
+    }
+
     function paint(el) {
       var min = Number(el.min) || 0;
       var max = Number(el.max) || 100;
@@ -587,43 +597,67 @@
       el.style.setProperty('--p', Math.max(0, Math.min(100, pct)) + '%');
     }
 
+    /* 월마다 같은 건수가 새로 들어오고, 지난 달 회선은 유지율만큼 남는다 */
+    function simulate(n, c, r, k) {
+      var lines = 0;
+      var cum = 0;
+      var series = {};
+      var recover = 0;
+      var recoverCum = 0;
+      for (var m = 1; m <= HORIZON; m++) {
+        lines = n + lines * k;
+        var income = lines * c * r;
+        cum += income;
+        if (!recover && cum >= ENTRY) { recover = m; recoverCum = cum; }
+        if (MONTHS.indexOf(m) !== -1) series[m] = { m: m, lines: lines, income: income, cum: cum };
+      }
+      return { series: series, recover: recover, recoverCum: recoverCum, total: cum };
+    }
+
     function render() {
       var n = Number(count.value);
       var c = Number(charge.value);
       var r = Number(rate.value) / 100;
+      var k = Number(keep.value) / 100;
       var monthlyCharge = n * c;
 
       if (outCount) outCount.textContent = n + '건';
       if (outCharge) outCharge.textContent = won(c) + '원';
-      if (outRate) outRate.textContent = (Number(rate.value) % 1 === 0 ? Number(rate.value) : Number(rate.value).toFixed(1)) + '%';
+      if (outRate) outRate.textContent = pctText(rate);
+      if (outKeep) outKeep.textContent = pctText(keep);
 
-      var data = MONTHS.map(function (m) {
-        var lines = n * m;
-        var monthly = lines * c * r;
-        var total = r * c * n * (m * (m + 1) / 2);
-        return { m: m, lines: lines, monthly: monthly, total: total };
-      });
-
+      var sim = simulate(n, c, r, k);
+      var data = MONTHS.map(function (m) { return sim.series[m]; });
       var at12 = data[1];
-      if (big) big.textContent = won(at12.monthly);
+
+      if (big) big.textContent = won(at12.income);
       if (sub) {
         sub.textContent = '매월 ' + n + '건 × ' + won(c) + '원 = 월 충전 ' + won(monthlyCharge) +
-          '원 → 정산율 ' + (Number(rate.value) % 1 === 0 ? Number(rate.value) : Number(rate.value).toFixed(1)) +
-          '% 가정 · 36개월 누적 ' + won(data[3].total) + '원';
+          '원 → 정산율 ' + pctText(rate) + ' · 유지율 ' + pctText(keep) + ' 가정 · 36개월 누적 ' +
+          won(data[3].cum) + '원';
+      }
+
+      if (payback) {
+        if (sim.recover) {
+          payback.innerHTML = '초기 진입 116만 원은 <b>' + sim.recover + '개월차</b>에 회수되는 계산이에요 (그 달 누적 ' +
+            won(sim.recoverCum) + '원)';
+        } else {
+          payback.innerHTML = '이 조건이면 <b>60개월 안에 116만 원을 회수하기 어려워요</b>. 건수나 충전액을 올려 보세요.';
+        }
       }
 
       if (rows) {
         rows.innerHTML = data.map(function (d) {
           return '<tr><th scope="row">' + d.m + '개월</th><td>' + won(d.lines) + '회선</td><td>' +
-            won(d.monthly) + '원</td><td>' + won(d.total) + '원</td></tr>';
+            won(d.income) + '원</td><td>' + won(d.cum) + '원</td></tr>';
         }).join('');
       }
 
       if (bars) {
-        var max = data[3].monthly || 1;
+        var max = data[3].income || 1;
         bars.innerHTML = data.map(function (d) {
-          var h = Math.max(3, (d.monthly / max) * 100);
-          return '<li><span class="sim-bar-val">' + manwon(d.monthly) + '</span>' +
+          var h = Math.max(3, (d.income / max) * 100);
+          return '<li><span class="sim-bar-val">' + manwon(d.income) + '</span>' +
             '<span class="sim-bar-track"><i style="height:' + h.toFixed(1) + '%"></i></span>' +
             '<span class="sim-bar-label">' + d.m + '개월</span></li>';
         }).join('');
@@ -632,9 +666,10 @@
       paint(count);
       paint(charge);
       paint(rate);
+      paint(keep);
     }
 
-    [count, charge, rate].forEach(function (el) {
+    [count, charge, rate, keep].forEach(function (el) {
       if (!el) return;
       el.addEventListener('input', render);
       el.addEventListener('change', render);
