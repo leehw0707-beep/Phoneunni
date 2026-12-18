@@ -16,3 +16,5 @@
 
 # JEONJU-BUSAN-2026-12-18 — 전주·부산 지역 페이지 추가 (clean URL 자동 서빙)
 #   /jeonju → jeonju.html,  /busan  → busan.html
+
+# BLOG-06-2026-12-18 — 6호 글 /blog/post-06-postoffice (clean URL 자동 서빙: blog/post-06-postoffice.html)
