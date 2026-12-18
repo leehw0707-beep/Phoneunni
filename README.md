@@ -35,7 +35,7 @@ gaetong-unni-site/
 ├─ eunpyeong.html      # 은평 (/eunpyeong)
 ├─ styles.css          # 디자인 (크림 · 코랄 · 네이비) — 모든 페이지가 같이 씀
 ├─ script.js           # 10초 자가진단 · 자격진단 폼(문자 본문 생성·복사·요금제 프리필) · 30초 체크 · 수입 시뮬레이터 · 탭 · FAQ 아코디언 · 요금제 필터 · 오류 검색 · 복제 데모 · 접수 시간 표시
-├─ _redirects          # Netlify: /partner · 지역 7곳 · /blog · 글 5편 · /plans · /guide/self-open · /guide/errors · /dealers/sample (슬래시 포함, 200)
+├─ _redirects          # Cloudflare Pages용 — 규칙 없이 안내 주석만 (확장자 없는 clean URL은 Pages가 자동 서빙. 200 리라이트는 308 루프라 제거)
 ├─ sitemap.xml         # 19 URL (홈 · /blog · 글 5편 · partner · 지역 7 · plans · guide 2 · dealers 1)
 ├─ robots.txt          # 전체 허용 + sitemap 위치
 ├─ assets/
@@ -49,6 +49,10 @@ gaetong-unni-site/
 빌드 과정이 없는 **정적 사이트**입니다. `index.html` 하나만 열어도 동작하고, 폴더를 그대로 올리면 됩니다.
 
 ## 배포 방법 (3가지 중 하나, 모두 무료)
+
+> **현재 운영(2026-12-18~)**: **Cloudflare Pages** — https://phoneunni.pages.dev
+> GitHub `leehw0707-beep/Phoneunni` `main` 브랜치에 연결되어 있어 `git push`하면 20~30초 뒤 자동 배포됩니다.
+> (빌드 명령 없음 · 출력 디렉터리 `/` · `_redirects`는 안내 주석만 — 확장자 없는 clean URL은 Pages가 자동 서빙)
 
 ### 1) Cloudflare Pages — 드래그 앤 드롭 (가장 빠름)
 1. https://dash.cloudflare.com → **Workers & Pages → Create → Pages → Upload assets**
@@ -94,7 +98,7 @@ gaetong-unni-site/
 
 ## 거점 지역 7장 (2026-12-17 추가)
 
-- 주소: `/paju` `/geumchon` `/unjeong` `/ilsan` `/goyang` `/gimpo` `/eunpyeong` (`_redirects`로 200 리라이트, 슬래시 주소 포함)
+- 주소: `/paju` `/geumchon` `/unjeong` `/ilsan` `/goyang` `/gimpo` `/eunpyeong` (확장자 없는 주소 — Cloudflare Pages가 자동 서빙, 슬래시 주소 포함)
 - 구성: 빵부스러기 → 지역 히어로(문자 10초 예약·카톡 1분 상담·셀프개통) → 한눈에 보기 표 → 10초 진단 → 어떤 상황이면 → 동네별로 확인할 것 → 3단계 개통 → 지역 요금제 4개 → 문자 예약 패널(지역 프리필 미리보기) → 인근 지역 카드 → 지역 FAQ 5문항 → 마무리 CTA
 - 문자 버튼은 전부 `sms:01056254465?body=...`이고 본문에 `지역:파주`처럼 **지역명이 자동으로 들어갑니다**(`[개통언니 개통·상담 예약]` / 이름 / 지역 / 문의 내용 / 희망 시간).
 - 지역별로 생활권·역·유심 구매처·요금제·FAQ를 다르게 썼습니다. 확인된 주소·후기·개통 건수는 넣지 않았고, 대면 상담은 "문자로 예약하면 확정된 시간·장소를 회신"으로만 안내합니다.
@@ -103,7 +107,7 @@ gaetong-unni-site/
 
 ## 매거진 (blog.html → /blog)
 
-- 주소: `https://phoneunni.netlify.app/blog` (`_redirects`로 200 리라이트, `/blog/` 포함)
+- 주소: `https://phoneunni.pages.dev/blog` (확장자 없는 주소 — Cloudflare Pages가 자동 서빙, `/blog/` 포함)
 - 글 5편: `/blog/post-01-msafer` `/blog/post-02-sunday` `/blog/post-03-plans` `/blog/post-04-closed` `/blog/post-05-esim`
 - 구성: 빵부스러기 → 글 히어로(분류·제목·리드·날짜·읽는 시간·대표사진) → **핵심 요약 표** → 목차 → 본문(소제목 앵커) → 자주 나오는 질문(아코디언 + FAQPage JSON-LD) → CTA 카드(문자 10초 예약·카톡 1분 상담·셀프개통) → 거점 지역 7곳 연결 → 이전·다음 글
 - 글마다 `Article` + `BreadcrumbList`(+ `FAQPage`) JSON-LD, 목록은 `CollectionPage` + `ItemList` JSON-LD
@@ -111,11 +115,11 @@ gaetong-unni-site/
 - 상단 메뉴·푸터에 `매거진` 링크 추가(모든 페이지), 지역 페이지 생성기(`gaetong-unni-region-pages.py`) 템플릿에도 반영
 - 생성기: `saebom/build-unni-blog.py` (글 정보·요약·사진은 스크립트 상단 `POSTS`에서 수정) → `python3 build-unni-blog.py`
 - 검증: `saebom/gaetong-unni-blog-verify.py` (15페이지 × 데스크톱·모바일, 콘솔 에러·4xx·넘침·tel: 0건·JSON-LD·아코디언·_redirects·sitemap)
-- 새 글을 추가할 때: `POSTS`에 항목 추가 → 스크립트 실행 → `_redirects`·`sitemap.xml`에 URL 추가 → zip 재압축
+- 새 글을 추가할 때: `POSTS`에 항목 추가 → 스크립트 실행 → `sitemap.xml`에 URL 추가 → zip 재압축 (확장자 없는 주소는 Cloudflare Pages가 자동 서빙하므로 `_redirects` 규칙은 필요 없음)
 
 ## 파트너 페이지 (partner.html → /partner)
 
-- 주소: `https://phoneunni.netlify.app/partner` (Netlify는 `partner.html`을 `/partner`로도 열어주고, `_redirects`로 한 번 더 고정했습니다)
+- 주소: `https://phoneunni.pages.dev/partner` (Cloudflare Pages가 `partner.html`을 `/partner`로 자동 서빙)
 - 구성: 히어로(116만 원 · KT·LG · 온·오프라인) → 01 핵심 조건 4장 → 02 맞는 사람 4장 → 03 업무 흐름 4단계 → **04 세 가지 축(통신·아이몰세븐·엠보임) + 통신 단일 대리점 비교표** → 05 지원 범위 → 06 비용 구조(66만 원 + 50만 원 = 116만 원) → **07 예상 수입 시뮬레이터** → 08 FAQ 7문항 → 마무리 CTA
 - 문의: 카카오톡 `https://pf.kakao.com/_gTDxmX/chat` 에 **'창업 문의'**, 문자 `010-5625-4465` (2026-12-17부터 전화 버튼 제거 · 문자 예약 버튼으로 전환, 답변은 평일 09:30~18:30, 점심 12:30~14:30 제외)
 - 문구 원칙: “15년 경력” 같은 확인되지 않은 경력, 수익 보장, 다단계식 표현은 넣지 않았습니다. 수익은 **고객의 실제 개통·충전 + 앤텔레콤/NRC 공식 정산 기준**에 따른다고만 적고, 쇼핑몰(아이몰세븐)·화상교육(엠보임)은 **연계 준비 단계**로 표시했습니다.

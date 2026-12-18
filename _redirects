@@ -1,44 +1,12 @@
-/partner            /partner.html           200
-/partner/           /partner.html           200
-/paju               /paju.html              200
-/paju/              /paju.html              200
-/geumchon           /geumchon.html          200
-/geumchon/          /geumchon.html          200
-/unjeong            /unjeong.html           200
-/unjeong/           /unjeong.html           200
-/ilsan              /ilsan.html             200
-/ilsan/             /ilsan.html             200
-/goyang             /goyang.html            200
-/goyang/            /goyang.html            200
-/gimpo              /gimpo.html             200
-/gimpo/             /gimpo.html             200
-/eunpyeong          /eunpyeong.html         200
-/eunpyeong/         /eunpyeong.html         200
-/blog               /blog.html              200
-/blog/              /blog.html              200
-/blog/post-01-msafer   /blog/post-01-msafer.html   200
-/blog/post-01-msafer/  /blog/post-01-msafer.html   200
-/blog/post-02-sunday   /blog/post-02-sunday.html   200
-/blog/post-02-sunday/  /blog/post-02-sunday.html   200
-/blog/post-03-plans    /blog/post-03-plans.html    200
-/blog/post-03-plans/   /blog/post-03-plans.html    200
-/blog/post-04-closed   /blog/post-04-closed.html   200
-/blog/post-04-closed/  /blog/post-04-closed.html   200
-/blog/post-05-esim     /blog/post-05-esim.html     200
-/blog/post-05-esim/    /blog/post-05-esim.html     200
-/plans              /plans.html              200
-/plans/             /plans.html              200
-/guide/self-open      /guide/self-open.html     200
-/guide/self-open/     /guide/self-open.html     200
-/guide/errors         /guide/errors/index.html   200
-/guide/errors/        /guide/errors/index.html   200
-/dealers/sample       /dealers/sample.html      200
-/dealers/sample/      /dealers/sample.html      200
-/centers            /centers.html           200
-/centers/           /centers.html           200
-/terms              /terms.html             200
-/terms/             /terms.html             200
-/privacy            /privacy.html           200
-/privacy/           /privacy.html           200
-/refund             /refund.html            200
-/refund/            /refund.html            200
+# Cloudflare Pages용 _redirects (2026-12-18 Netlify → Cloudflare Pages 이전)
+#
+# Cloudflare Pages는 HTML 파일을 확장자 없는 주소로 자동으로 서빙합니다.
+#   /partner  /paju  /geumchon  /unjeong  /ilsan  /goyang  /gimpo  /eunpyeong
+#   /plans  /centers  /terms  /privacy  /refund  /blog  /blog/post-01-msafer ...
+#   /guide/self-open  /guide/errors  /dealers/sample
+#   → 각각 partner.html, paju.html, …, guide/errors/index.html 로 바로 열립니다.
+#   /paju/  → /paju (308),  /paju.html → /paju (308) 도 Pages가 자동으로 정리합니다.
+#
+# 주의: Netlify 시절의 `200` 리라이트 규칙(예: /paju /paju.html 200)은
+# Cloudflare Pages에서 목적지 /paju.html이 다시 308로 /paju로 돌아가
+# 무한 리디렉트(308 루프)를 만들므로 넣지 않습니다. 규칙은 꼭 필요할 때만 추가하세요.

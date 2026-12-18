@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://phoneunni.netlify.app/sitemap.xml
+Sitemap: https://phoneunni.pages.dev/sitemap.xml
