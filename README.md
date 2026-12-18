@@ -6,7 +6,8 @@
 ## 2026-12-18 최종 마감 업그레이드 (v5)
 
 - **모바일 햄버거 메뉴**: 1200px 이하에서 상단 메뉴 대신 `#navToggle` + `#mobileMenu` 패널이 열립니다(9개 메뉴 + 문자·카톡 CTA + 접수 시간). 배경 클릭·Escape·링크 이동으로 닫히고, 열려 있는 동안 배경 스크롤이 잠깁니다. 1201px 이상에서는 자동으로 닫힙니다.
-- **신뢰 배지 롤링 띠**: `index.html` 푸터 위 `.trust-marquee` — `/centers`의 앤텔레콤 공식 지점·협력센터 **75곳 전체**가 `지역 태그 + 지점명` 칩으로 240초에 한 바퀴 흐릅니다(약 40px/s, 트랙 2벌 복제). 칩을 누르면 `centers.html#list`로 이동하고, 마우스를 올리면 잠시 멈춥니다. **`prefers-reduced-motion: reduce`에서도 계속 흐릅니다**(사장님 지시로 자동재생 우선 — 기존 정지·가로스크롤 예외는 삭제, `75C-MARQUEE` 블록이 `!important`로 재지정).
+- **히어로 아래 협력 네트워크 로고 띠 (2026-12-18 2차)**: `index.html` **히어로(`section.hero`) 바로 아래** `.trust-marquee`(`<!-- HERO-PARTNER-BAND START -->`) — 개통마켓처럼 첫 화면에서 스크롤 살짝만 내리면 바로 보입니다. `/centers`의 앤텔레콤 공식 지점·협력센터 **75곳 전체** × 2벌이 **로고 카드**(원형 모노그램 아바타 `.tm-logo` — 지점명 첫 글자·권역 8색 `tm-r1`~`tm-r8` + 지점명 + `지역 · 공식센터`)로 280초에 한 바퀴 흐릅니다(약 43px/s). 띠 상단 한 줄 헤더 = `● NATIONWIDE PARTNER NETWORK` + `전국 75개 공식 개통센터 실시간 연결` + `전국 75개 지점 보기 →`(`centers.html#list`). 맨 앞 `75` 선두 카드. hover/focus 정지, **`prefers-reduced-motion: reduce`에서도 계속 흐름**(`75C-MARQUEE` 블록 `!important`). 생성기 `saebom/build-hero-partner-band-2026-12-18.py`(이전 `build-75centers-marquee-2026-12-18.py` 대체).
+- **PC 문자 예약 안내 팝업 (2026-12-18)**: `script.js` 끝 `SMS-PC-MODAL` 블록 — document 위임 리스너로 모든 `sms:` 링크 처리. 모바일/태블릿(Android·iOS UA 또는 터치 + ≤1024px)은 기존처럼 문자 앱이 바로 열리고, **데스크톱 PC**는 `sms:` 이동을 막고 팝업(받는 번호 `010-5625-4465` · `body=` 디코딩 미리보기 · `📋 문자 내용 복사` → `복사됐어요!` · `💬 카톡으로 바로 보내기` `https://pf.kakao.com/_gTDxmX/chat` 새 창 · `×`/ESC/배경 클릭 닫기)을 띄웁니다. 검증 `saebom/verify-sms-pc-modal-2026-12-18.py`.
 - **약관 3종**: `/terms`(이용약관) · `/privacy`(개인정보처리방침) · `/refund`(환불·해지 정책). 목차 칩 + 섹션별 본문, 하단 상담 CTA. 전 페이지 푸터·푸터 하단에 3링크(`.footer-legal`)가 들어갑니다.
 - **방문센터(`/centers`)**: 앤텔레콤 공식센터 75곳(16개 시·도)을 권역 탭 8개 + 검색으로 찾습니다. 카드의 `방문예약 문자`는 `sms:01056254465`에 `[개통언니 전국지점 방문예약] / 희망 지점: ○○`을 채워 넣고, `카톡`은 채널로 연결합니다. 지점 목록 원본은 `saebom/unni-centers-2026-12-18.tsv`.
 - **셀프개통 4단계 영상**: `/guide/self-open` 안면인증 단계에 유튜브 `vTsXP8Y5JXQ`(앤텔레콤 공식 안내·모은넷) 16:9 반응형 임베드(lazy).
@@ -34,7 +35,7 @@ gaetong-unni-site/
 ├─ gimpo.html          # 김포 (/gimpo)
 ├─ eunpyeong.html      # 은평 (/eunpyeong)
 ├─ styles.css          # 디자인 (크림 · 코랄 · 네이비) — 모든 페이지가 같이 씀
-├─ script.js           # 10초 자가진단 · 자격진단 폼(문자 본문 생성·복사·요금제 프리필) · 30초 체크 · 수입 시뮬레이터 · 탭 · FAQ 아코디언 · 요금제 필터 · 오류 검색 · 복제 데모 · 접수 시간 표시
+├─ script.js           # 10초 자가진단 · 자격진단 폼(문자 본문 생성·복사·요금제 프리필) · 30초 체크 · 수입 시뮬레이터 · 탭 · FAQ 아코디언 · 요금제 필터 · 오류 검색 · 복제 데모 · 접수 시간 표시 · PC 문자 예약 안내 팝업(SMS-PC-MODAL)
 ├─ _redirects          # Cloudflare Pages용 — 규칙 없이 안내 주석만 (확장자 없는 clean URL은 Pages가 자동 서빙. 200 리라이트는 308 루프라 제거)
 ├─ sitemap.xml         # 19 URL (홈 · /blog · 글 5편 · partner · 지역 7 · plans · guide 2 · dealers 1)
 ├─ robots.txt          # 전체 허용 + sitemap 위치
