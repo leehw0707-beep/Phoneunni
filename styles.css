@@ -3867,3 +3867,24 @@ html.sms-modal-open, html.sms-modal-open body { overflow: hidden !important; }
   .sms-modal-dialog { animation: none; }
 }
 /* ===== SMS-PC-MODAL END ===== */
+
+
+/* =========================================================
+   자격진단 개인정보 수집·이용 안내 동의 (2026-12-18)
+   ========================================================= */
+.apply-consent {
+  display: grid; gap: 8px; margin-top: 18px; padding: 14px 16px;
+  border: 1.5px solid var(--line-strong); border-radius: 14px;
+  background: var(--cream);
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.apply-consent.is-warn { border-color: #D97706; background: #FFF8EB; box-shadow: 0 0 0 3px rgba(217, 119, 6, .14); }
+.apply-consent-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.apply-consent-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--coral-btn2); cursor: pointer; }
+.apply-consent-text { font-size: 13.5px; line-height: 1.6; color: var(--navy); font-weight: 700; letter-spacing: -.01em; }
+.apply-consent-text em { display: block; font-style: normal; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.55; }
+.apply-consent-link { justify-self: start; font-size: 12.5px; font-weight: 800; color: var(--coral-ink); text-decoration: underline; text-underline-offset: 3px; }
+.apply-consent-link:hover { color: var(--coral-deep); }
+.apply-consent-msg { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.55; color: #B45309; }
+.apply-consent-msg[hidden] { display: none; }
+/* ===== CONSENT END ===== */

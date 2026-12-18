@@ -513,6 +513,39 @@
     form.addEventListener('change', render);
     render();
 
+    /* ---- 개인정보 수집·이용 안내 동의 (2026-12-18) ---- */
+    var consentEl = document.getElementById('apConsent');
+    var consentBox = document.getElementById('applyConsentBox');
+    var consentMsg = document.getElementById('apConsentMsg');
+
+    function ensureConsent() {
+      if (!consentEl) return true;
+      if (consentEl.checked) return true;
+      if (consentMsg) consentMsg.hidden = false;
+      if (consentBox) {
+        consentBox.classList.add('is-warn');
+        if (consentBox.scrollIntoView) {
+          try { consentBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        }
+      }
+      try { consentEl.focus({ preventScroll: true }); } catch (e) { consentEl.focus(); }
+      return false;
+    }
+
+    if (consentEl) {
+      consentEl.addEventListener('change', function () {
+        if (consentEl.checked) {
+          if (consentMsg) consentMsg.hidden = true;
+          if (consentBox) consentBox.classList.remove('is-warn');
+        }
+      });
+    }
+    Array.prototype.forEach.call(smsLinks, function (a) {
+      a.addEventListener('click', function (e) {
+        if (!ensureConsent()) e.preventDefault();
+      });
+    });
+
     /* ---------- /plans 에서 넘어온 요금제 이름을 문자 본문에 넣습니다 (#apply?plan=…) ---------- */
     function setPlan(name) {
       planValue = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -578,6 +611,7 @@
       }
 
       copyBtn.addEventListener('click', function () {
+        if (!ensureConsent()) { say('개인정보 수집·이용 안내에 먼저 체크해 주세요.', false); return; }
         var text = buildBody();
         var done = function () {
           say('복사했어요. 문자나 카톡에 붙여넣으면 돼요.', true);
