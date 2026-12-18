@@ -21,7 +21,7 @@
 gaetong-unni-site/
 ├─ index.html          # 메인 랜딩 (10초 자가진단 · 자격진단 신청 폼 · 준비물 체크 · 요금제 · 거점 지역 7곳 · FAQ · 파트너 배너)
 ├─ blog.html           # 매거진(/blog) — 개통언니 글 목록 (최신 글 + 지난 글 4편 + 지역 연결)
-├─ blog/               # 글 상세 5편 (/blog/post-01-msafer ~ /blog/post-05-esim)
+├─ blog/               # 글 상세 7편 (/blog/post-01-msafer ~ /blog/post-07-prepaid)
 ├─ partner.html        # 창업·제휴(/partner) — 대리점 창업 안내 (116만 원 구성 · 3축 · 예상 수입 시뮬레이터 · FAQ)
 ├─ plans.html          # 요금제 전체(/plans) — 78종 · 3단 필터 · 카드에서 자격진단 프리필
 ├─ guide/self-open.html # 셀프개통 13단계 실화면 가이드(/guide/self-open)
@@ -109,7 +109,7 @@ gaetong-unni-site/
 ## 매거진 (blog.html → /blog)
 
 - 주소: `https://phoneunni.pages.dev/blog` (확장자 없는 주소 — Cloudflare Pages가 자동 서빙, `/blog/` 포함)
-- 글 5편: `/blog/post-01-msafer` `/blog/post-02-sunday` `/blog/post-03-plans` `/blog/post-04-closed` `/blog/post-05-esim`
+- 글 7편: `/blog/post-01-msafer` `/blog/post-02-sunday` `/blog/post-03-plans` `/blog/post-04-closed` `/blog/post-05-esim` `/blog/post-06-postoffice` `/blog/post-07-prepaid`
 - 구성: 빵부스러기 → 글 히어로(분류·제목·리드·날짜·읽는 시간·대표사진) → **핵심 요약 표** → 목차 → 본문(소제목 앵커) → 자주 나오는 질문(아코디언 + FAQPage JSON-LD) → CTA 카드(문자 10초 예약·카톡 1분 상담·셀프개통) → 거점 지역 7곳 연결 → 이전·다음 글
 - 글마다 `Article` + `BreadcrumbList`(+ `FAQPage`) JSON-LD, 목록은 `CollectionPage` + `ItemList` JSON-LD
 - 본문 출처: 1·2호는 `saebom/unni-post-01.txt`·`unni-post-02.txt`, 3·4·5호는 `saebom/unni-post-0N-body.html` (네이버 인라인 서식을 사이트 클래스로 변환)
