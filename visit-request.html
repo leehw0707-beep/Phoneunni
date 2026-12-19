@@ -78,6 +78,22 @@
             "@type": "Answer",
             "text": "저장되지 않아요. 입력한 내용은 이 브라우저 안에서만 이미지로 만들어지고 서버로 전송·저장되지 않아요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "접수번호(PU-날짜-XXXX)는 무슨 뜻이에요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "요청서를 만들 때 자동으로 붙는 확인 번호예요. 카톡·문자로 보낼 때 같이 적어 주시면 언니가 요청을 바로 찾을 수 있어요. 접수번호가 있어도 예약 확정은 확인 연락 후예요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "미성년자·외국인·법인도 방문개통이 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 고객 유형을 고르면 필요한 서류 안내가 바로 표시돼요. 미성년자는 법정대리인 동의와 관계 서류, 외국인은 ARC 또는 여권 원본, 법인은 사업자등록증·인감증명서·위임장 등이 필요하고, 확인 후 방문 일정을 확정해요."
+          }
         }
       ]
     }
@@ -172,10 +188,11 @@
   <div class="wrap">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> VISIT ACTIVATION REQUEST · 방문개통 요청서</p>
     <h1>방문개통 요청서, 이미지 한 장이면 끝나요</h1>
-    <p class="vr-hero-sub">처음이라도 괜찮아요. 이름·연락처·희망 지점만 넣으면 언니가 확인할 <strong>방문개통 요청서</strong>를 PNG 이미지로 만들어 드려요. 만든 이미지는 저장해서 카톡이나 문자로 보내 주세요.</p>
+    <p class="vr-hero-sub">처음이라도 괜찮아요. 이름·연락처·희망 지점을 넣으면 <strong>접수번호</strong>가 붙은 <strong>방문개통 요청서</strong>를 PNG 이미지로 만들어 드려요. 고객 유형과 30분 단위 희망 시간, eSIM 준비 상태까지 적어 저장한 뒤 카톡이나 문자로 보내 주세요.</p>
     <ul class="vr-hero-badges">
       <li>📝 입력 1분</li>
       <li>🖼️ PNG 이미지 저장</li>
+      <li>🧾 접수번호 자동 발급</li>
       <li>💬 카톡·문자로 전송</li>
       <li>🔒 서버 저장 없음</li>
       <li>🕘 상담 09:00~23:59 · 연중무휴</li>
@@ -218,8 +235,8 @@
             <input class="vr-input" id="vrDate" name="vrDate" type="date" />
           </div>
           <div class="vr-field">
-            <label class="vr-label" for="vrTime">희망 시간 <span class="vr-opt">선택</span></label>
-            <input class="vr-input" id="vrTime" name="vrTime" type="time" />
+            <label class="vr-label" for="vrTime">희망 시간 <span class="vr-opt">30분 단위 · 선택</span></label>
+            <select class="vr-select" id="vrTime" name="vrTime"></select>
           </div>
         </div>
 
@@ -230,10 +247,24 @@
             <label class="vr-chip"><input type="radio" name="vrNet" value="LG U+" /><span>LG U+</span></label>
           </div>
         </fieldset>
+        <fieldset class="vr-field vr-esim-field">
+          <legend class="vr-label">eSIM 준비 상태 <span class="vr-opt">선택</span></legend>
+          <label class="vr-check"><input type="checkbox" id="vrEsim" name="vrEsim" /><span>eSIM으로 개통할 거예요 (기기 eSIM 지원)</span></label>
+          <div class="vr-esimbox" id="vrEsimBox" hidden>
+            <p class="vr-hint">eSIM은 <b>L망(LG U+) 전용</b>이고, 만 19세 이상 내국인·본인 명의 번호 보유자만 개통할 수 있어요. 미성년자·법인·외국인(여권)은 eSIM 개통이 안 돼요.</p>
+            <label class="vr-check"><input type="checkbox" id="vrEsimL" /><span>L망(LG U+) 전용인 거 확인했어요</span></label>
+            <label class="vr-check"><input type="checkbox" id="vrEsimOwn" /><span>본인 명의 번호로 개통하는 거 확인했어요</span></label>
+          </div>
+        </fieldset>
 
         <fieldset class="vr-field">
           <legend class="vr-label">가입 유형 <span class="vr-req">필수</span></legend>
           <div class="vr-chips"><label class="vr-chip"><input type="radio" name="vrType" value="신규 개통" checked /><span>신규 개통</span></label><label class="vr-chip"><input type="radio" name="vrType" value="번호이동" /><span>번호이동</span></label><label class="vr-chip"><input type="radio" name="vrType" value="미납·정지 상담" /><span>미납·정지 상담</span></label><label class="vr-chip"><input type="radio" name="vrType" value="초보·첫 개통 상담" /><span>초보·첫 개통 상담</span></label></div>
+        </fieldset>
+        <fieldset class="vr-field">
+          <legend class="vr-label">고객 유형 <span class="vr-req">필수</span></legend>
+          <div class="vr-chips"><label class="vr-chip"><input type="radio" name="vrCust" value="adult" checked /><span>성인</span></label><label class="vr-chip"><input type="radio" name="vrCust" value="minor" /><span>미성년자</span></label><label class="vr-chip"><input type="radio" name="vrCust" value="foreign" /><span>외국인</span></label><label class="vr-chip"><input type="radio" name="vrCust" value="corp" /><span>법인·법인대리</span></label></div>
+          <div class="vr-docbox" id="vrDocBox" aria-live="polite"></div>
         </fieldset>
 
         <div class="vr-field">
@@ -259,6 +290,7 @@
         </div>
         <div class="vr-result" id="vrResult" hidden>
           <div class="vr-shot"><img id="vrPreviewImg" alt="방문개통 요청서 PNG 미리보기" width="1080" height="1720" /></div>
+          <p class="vr-receipt-line" id="vrReceiptLine" hidden>접수번호 <b id="vrReceiptNo"></b><span>이 번호를 카톡·문자에 같이 적어 보내 주세요.</span></p>
           <p class="vr-saved-note">휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수도 있어요.</p>
           <div class="vr-actions">
             <button class="btn btn-primary btn-lg" type="button" id="vrDownload">⬇ 이미지 저장하기 (PNG 다운로드)</button>
@@ -309,7 +341,7 @@
       <p class="eyebrow">FAQ</p>
       <h2>방문개통 요청서 자주 묻는 질문</h2>
     </div>
-    <div class="vr-faq-list"><details class="vr-faq-item"><summary>예약 요청만 보내면 예약이 확정되나요?</summary><div class="a">아니요. 요청서는 예약 요청이에요. 예약 요청만으로 확정되지 않으며, 담당자 확인 연락 후 상세 위치가 안내돼요.</div></details><details class="vr-faq-item"><summary>편의점·다이소에서 산 유심으로도 방문개통되나요?</summary><div class="a">네. 보유 유심(편의점·다이소 등) 지참 개통 가능하고 별도 개통수수료는 없어요. 유심 지참을 이유로 개통을 거부하거나 센터 유심 구매를 강요하거나 수수료를 받는 것은 앤텔레콤 금지행위예요 (앤텔레콤 안내 2026-12-18).</div></details><details class="vr-faq-item"><summary>PC에서 '문자로 보내기'가 안 열리면 어떻게 하나요?</summary><div class="a">PC에서는 문자 앱이 바로 열리지 않아요. '요청 내용 복사' 또는 문자 안내 팝업의 복사 버튼으로 내용을 복사해 카톡·문자에 붙여넣고, 저장한 PNG 이미지를 첨부해 주세요.</div></details><details class="vr-faq-item"><summary>입력한 정보는 어디에 저장되나요?</summary><div class="a">저장되지 않아요. 입력한 내용은 이 브라우저 안에서만 이미지로 만들어지고 서버로 전송·저장되지 않아요.</div></details></div>
+    <div class="vr-faq-list"><details class="vr-faq-item"><summary>예약 요청만 보내면 예약이 확정되나요?</summary><div class="a">아니요. 요청서는 예약 요청이에요. 예약 요청만으로 확정되지 않으며, 담당자 확인 연락 후 상세 위치가 안내돼요.</div></details><details class="vr-faq-item"><summary>편의점·다이소에서 산 유심으로도 방문개통되나요?</summary><div class="a">네. 보유 유심(편의점·다이소 등) 지참 개통 가능하고 별도 개통수수료는 없어요. 유심 지참을 이유로 개통을 거부하거나 센터 유심 구매를 강요하거나 수수료를 받는 것은 앤텔레콤 금지행위예요 (앤텔레콤 안내 2026-12-18).</div></details><details class="vr-faq-item"><summary>PC에서 '문자로 보내기'가 안 열리면 어떻게 하나요?</summary><div class="a">PC에서는 문자 앱이 바로 열리지 않아요. '요청 내용 복사' 또는 문자 안내 팝업의 복사 버튼으로 내용을 복사해 카톡·문자에 붙여넣고, 저장한 PNG 이미지를 첨부해 주세요.</div></details><details class="vr-faq-item"><summary>입력한 정보는 어디에 저장되나요?</summary><div class="a">저장되지 않아요. 입력한 내용은 이 브라우저 안에서만 이미지로 만들어지고 서버로 전송·저장되지 않아요.</div></details><details class="vr-faq-item"><summary>접수번호(PU-날짜-XXXX)는 무슨 뜻이에요?</summary><div class="a">요청서를 만들 때 자동으로 붙는 확인 번호예요. 카톡·문자로 보낼 때 같이 적어 주시면 언니가 요청을 바로 찾을 수 있어요. 접수번호가 있어도 예약 확정은 확인 연락 후예요.</div></details><details class="vr-faq-item"><summary>미성년자·외국인·법인도 방문개통이 되나요?</summary><div class="a">네. 고객 유형을 고르면 필요한 서류 안내가 바로 표시돼요. 미성년자는 법정대리인 동의와 관계 서류, 외국인은 ARC 또는 여권 원본, 법인은 사업자등록증·인감증명서·위임장 등이 필요하고, 확인 후 방문 일정을 확정해요.</div></details></div>
   </div>
 </section>
 
@@ -400,6 +432,7 @@
       <span aria-hidden="true">·</span>
       <a href="refund.html">환불·해지 정책</a>
     </nav>
+<p class="editor-note">📝 <b>편집 정보</b> · 작성·검토 <b>개통하는 언니 편집팀</b> · 기준일 <time datetime="2026-12-19">2026-12-19</time> · 근거: 앤텔레콤 공개 안내 및 개통 화면</p>
 <p class="copyright">© 2026 개통하는 언니</p>
   </div>
   <p class="wrap footer-license" style="margin-top:12px;font-size:11.5px;line-height:1.7">본 사이트는 앤텔레콤과 계약된 회원이 운영하는 온라인 인증 판매점(독립 채널)입니다.</p>
@@ -440,7 +473,7 @@ window.VR_CONFIG = {
     "금",
     "토"
   ],
-  "timeTbd": "시간 협의",
+  "timeTbd": "시간 협의 (언니가 조율)",
   "selectPlaceholder": "방문 희망 지점을 골라 주세요 (전국 75곳)",
   "directLabel": "목록에 없는 지점 · 직접 입력",
   "groups": [
@@ -482,7 +515,10 @@ window.VR_CONFIG = {
     "phone": "연락처를 숫자 9~11자리로 적어 주세요. 예: 010-1234-5678",
     "center": "희망 방문지점을 목록에서 고르거나 직접 입력해 주세요.",
     "date": "희망 방문 날짜를 선택해 주세요.",
-    "render": "이미지를 만들지 못했어요. 브라우저를 새로고침한 뒤 다시 시도해 주세요."
+    "render": "이미지를 만들지 못했어요. 브라우저를 새로고침한 뒤 다시 시도해 주세요.",
+    "cust": "고객 유형을 골라 주세요.",
+    "esimAdult": "미성년자·외국인·법인은 eSIM 개통이 안 돼요. eSIM 체크를 풀거나 고객 유형을 확인해 주세요.",
+    "esimCheck": "eSIM으로 개통하려면 L망(LG U+) 전용·본인 명의 번호 보유 확인 두 가지를 모두 체크해 주세요."
   },
   "smsHeader": "[개통언니 방문개통 요청]",
   "smsLabels": {
@@ -492,7 +528,10 @@ window.VR_CONFIG = {
     "when": "희망일시",
     "net": "통신망",
     "type": "가입유형",
-    "memo": "메모"
+    "memo": "메모",
+    "receipt": "접수번호",
+    "customer": "고객유형",
+    "usim": "유심·eSIM"
   },
   "simNoteSms": "보유 유심(편의점·다이소 등) 지참 개통 가능 · 별도 개통수수료 없음",
   "smsFooter": "(방문개통 요청서 이미지 첨부)",
@@ -567,12 +606,31 @@ window.VR_CONFIG = {
       "when": "희망 날짜·시간",
       "net": "희망 통신망",
       "type": "가입 유형",
-      "memo": "전달 메모"
+      "memo": "전달 메모",
+      "receipt": "접수번호",
+      "customer": "고객유형",
+      "usim": "유심·eSIM"
     },
     "footKakao": "카카오톡 1:1 상담 · pf.kakao.com/_gTDxmX/chat",
     "footSms": "문자 010-5625-4465 · 상담 09:00~23:59 (연중무휴)",
     "footLine": "개통하는 언니 · 앤텔레콤 계약 온라인 판매점(독립 채널) · phoneunni.pages.dev"
-  }
+  },
+  "receiptPrefix": "PU",
+  "timeStart": 9,
+  "timeEnd": 22,
+  "custLabels": {
+    "adult": "성인",
+    "minor": "미성년자",
+    "foreign": "외국인",
+    "corp": "법인·법인대리"
+  },
+  "custDocs": {
+    "adult": "<b>성인 준비물</b> · 신분증 원본(주민등록증·운전면허증 등)과 본인 명의 휴대폰만 챙기면 돼요. 보유 유심(편의점·다이소 등)이 있으면 지참하세요.",
+    "minor": "<b>미성년자 준비물</b> · 미성년자는 비대면 셀프개통이 안 돼서 방문 대면으로 진행해요.<ul><li>미성년자 신분증 원본</li><li>법정대리인(보호자) 신분증 원본과 동의</li><li>관계 확인 서류(가족관계증명서 등) — 필요 여부는 언니가 확인 후 안내</li></ul>",
+    "foreign": "<b>외국인 준비물</b> · 외국인등록증(ARC) 또는 여권 원본을 가져오세요. 여권만 있으면 비대면 개통이 제한될 수 있어 방문 대면으로 진행돼요.<ul><li>ARC + 본인인증(PASS·카카오·토스·은행)이 있으면 온라인 가능 여부를 언니가 확인</li><li>여권만 있으면 방문 대면 (여권 회선 90일 규정 안내)</li><li>가능한 요금제는 확인해서 알려드려요</li></ul>",
+    "corp": "<b>법인·법인대리 준비물</b> · 법인 명의는 셀프개통이 안 돼요. 직원 대리 방문만 가능해요.<ul><li>사업자등록증 사본</li><li>법인 인감증명서 또는 사용인감계</li><li>법인 대표자 신분증 사본</li><li>대리인 신분증 원본 · 위임장(법인 직인)</li></ul>"
+  },
+  "esimLabel": "eSIM (L망 · LG U+ · 본인 명의 확인)"
 };
 </script>
 <script src="visit-request.js"></script>
