@@ -617,6 +617,11 @@ b,strong{font-weight:700}
   background:rgba(255,126,107,.13);border-radius:999px;padding:3px 9px;
 }
 .plan-badge.mint{color:#0F766E;background:var(--mint-bg)}
+.plan-badge.badge-5g{color:#fff;background:linear-gradient(90deg,#0284C7,#06B6D4);letter-spacing:.02em}
+.plan-top .plan-badge + .plan-badge{margin-left:0}
+.plan-card.plan-5g{border-color:#7DD3FC;background:linear-gradient(180deg,#F0F9FF 0%,#FFFFFF 62%)}
+.plan-card.plan-5g:hover{border-color:#0284C7}
+.plan-card.plan-5g h3{color:#075985}
 .plan-card h3{
   margin-top:12px;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.4;
 }
