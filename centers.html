@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="./bp-finder.css" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -227,13 +228,25 @@
 <section class="section ct-section" id="find">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">FIND YOUR CENTER</p>
+      <p class="eyebrow">BP FINDER · FIND YOUR CENTER</p>
       <h2>내 지역 지점을 찾아보세요</h2>
       <p class="section-sub">지점 이름이나 동·시·구 이름으로 검색하세요. 권역 탭으로 좁힐 수도 있어요.
         <b>서울 15곳, 경기·인천 18곳, 부산·울산·경남 13곳, 대구·경북 9곳, 대전·충청 8곳, 광주·전라 6곳, 강원 4곳, 제주 2곳</b> — 합계 <b>75곳</b>입니다.</p>
     </div>
 
     <div class="ct-panel">
+
+
+
+
+
+      <!-- BPF-HUB 2026-12-20 START -->
+<div class="bpf-hub" data-bpf-hub>
+  <p class="bpf-hub-title">BP FINDER · 빠른 지역</p>
+  <div class="bpf-quick bpf-quick-hub" role="group" aria-label="빠른 지역 선택"><button type="button" class="bpf-chip" data-bpf-hub-q="서울" aria-pressed="false">서울</button><button type="button" class="bpf-chip" data-bpf-hub-q="경기" aria-pressed="false">경기</button><button type="button" class="bpf-chip" data-bpf-hub-q="인천" aria-pressed="false">인천</button><button type="button" class="bpf-chip" data-bpf-hub-q="부산" aria-pressed="false">부산</button><button type="button" class="bpf-chip" data-bpf-hub-q="대구" aria-pressed="false">대구</button><button type="button" class="bpf-chip" data-bpf-hub-q="광주" aria-pressed="false">광주</button><button type="button" class="bpf-chip" data-bpf-hub-q="대전" aria-pressed="false">대전</button><button type="button" class="bpf-chip" data-bpf-hub-q="울산" aria-pressed="false">울산</button></div>
+</div>
+<!-- BPF-HUB 2026-12-20 END -->
+
       <label class="ct-search-label" for="ctQuery">지점·지역 검색</label>
       <div class="ct-search">
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
@@ -1355,5 +1368,6 @@
   });
 })();
 </script>
+<script src="./bp-finder.js"></script>
 </body>
 </html>
