@@ -441,3 +441,131 @@
 .copyright{color:#94A3B8}
 .footer-license{color:#94A3B8}
 body #ch-custom-launcher.ch-launcher{background:#B8432C}
+
+/* =========================================================
+   2026-12-23 추가 — 히어로 배너 캐러셀 4장 + 원형 3D 퀵아이콘 6칸
+   (배너: saebom/nplatform-banners-2026-12-23 클린본 / 아이콘: 오리지널 3D 클레이)
+   ========================================================= */
+.pn-top{
+  padding:calc(var(--header-h) + 16px) 0 4px;
+  background:
+    radial-gradient(680px 380px at 92% 0%,rgba(255,180,166,.34),transparent 62%),
+    radial-gradient(560px 460px at 0% 34%,rgba(255,231,220,.9),transparent 72%),
+    var(--cream);
+}
+/* 히어로는 두 번째 섹션이 되었으므로 상단 섹션의 배경·여백을 그대로 이어받음 */
+.pn-hero{padding-top:14px;background:var(--cream)}
+
+/* ---------- 배너 캐러셀 ---------- */
+.pn-bnr{position:relative}
+.pn-bnr-view{
+  position:relative;overflow:hidden;border-radius:24px;
+  background:#0B1020;
+  border:1px solid rgba(232,111,82,.16);
+  box-shadow:0 30px 60px -32px rgba(30,41,59,.55),0 10px 26px -16px rgba(232,111,82,.38);
+  touch-action:pan-y;
+}
+.pn-bnr-track{
+  display:flex;will-change:transform;
+  transition:transform .55s cubic-bezier(.22,.65,.25,1);
+}
+.pn-bnr-slide{flex:0 0 100%;min-width:0}
+.pn-bnr-link{display:block;line-height:0}
+.pn-bnr-link img{
+  display:block;width:100%;height:auto;aspect-ratio:1280/550;object-fit:cover;
+  user-select:none;-webkit-user-drag:none;
+}
+.pn-bnr-link:focus-visible{outline:3px solid rgba(255,126,107,.85);outline-offset:-4px;border-radius:24px}
+
+.pn-bnr-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:10px;padding:0 4px;min-height:34px;
+}
+.pn-bnr-note{
+  flex:1;min-width:0;margin:0;
+  font-size:12.5px;font-weight:700;letter-spacing:-0.01em;line-height:1.45;color:var(--muted);
+}
+.pn-bnr-note::before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--coral-deep);margin-right:6px;vertical-align:2px;
+}
+.pn-bnr-ctrl{
+  display:inline-flex;align-items:center;gap:2px;flex-shrink:0;
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 5px;
+  box-shadow:var(--shadow-sm);
+}
+.pn-bnr-btn{
+  display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  border:0;background:transparent;color:var(--navy);cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.pn-bnr-btn:hover{background:var(--cream-2);color:var(--coral-ink)}
+.pn-bnr-btn:focus-visible{outline:3px solid rgba(255,126,107,.6);outline-offset:1px}
+.pn-bnr-count{
+  min-width:44px;text-align:center;font-size:12.5px;font-weight:800;color:var(--navy);
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;
+}
+.pn-bnr-pico{display:grid;place-items:center}
+.pn-bnr-pico-play{display:none}
+.pn-bnr-pause[aria-pressed="true"] .pn-bnr-pico-pause{display:none}
+.pn-bnr-pause[aria-pressed="true"] .pn-bnr-pico-play{display:grid}
+
+/* ---------- 원형 3D 퀵아이콘 6칸 ---------- */
+.pn-icons{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;
+  margin:10px 0 0;padding:0;list-style:none;
+}
+.pn-ico{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:6px 2px 2px;border-radius:18px;text-decoration:none;
+  transition:transform .16s ease;
+}
+.pn-ico:hover{transform:translateY(-3px)}
+.pn-ico:focus-visible{outline:3px solid rgba(255,126,107,.6);outline-offset:2px}
+.pn-ico-disc{
+  display:grid;place-items:center;width:clamp(84px,7vw,98px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 24%,#FFFFFF 0%,#FFF3ED 48%,#FFDFD1 100%);
+  box-shadow:inset 0 0 0 1px rgba(232,111,82,.2),0 12px 24px -12px rgba(232,111,82,.48),0 4px 10px -6px rgba(30,41,59,.22);
+  overflow:hidden;transition:box-shadow .2s ease;
+}
+.pn-ico:hover .pn-ico-disc{
+  box-shadow:inset 0 0 0 1px rgba(232,111,82,.34),0 18px 30px -12px rgba(232,111,82,.58),0 4px 10px -6px rgba(30,41,59,.22);
+}
+.pn-ico-disc img{display:block;width:100%;height:100%;object-fit:contain}
+.pn-ico-label{
+  font-size:clamp(12.5px,1.05vw,14px);font-weight:800;letter-spacing:-0.03em;color:var(--navy);
+  line-height:1.2;white-space:nowrap;
+}
+
+/* 4칸 퀵타일 → 위 6개 아이콘과 겹치지 않는 2칸 보완 타일 */
+.pn-quick-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-inline:auto}
+
+@media (max-width:980px){
+  .pn-top{padding-top:calc(var(--header-h) + 14px)}
+  .pn-hero{padding-top:12px}
+  .pn-ico-disc{width:clamp(70px,10vw,88px)}
+}
+@media (max-width:640px){
+  .pn-top{padding-top:calc(var(--header-h) + 10px);padding-bottom:2px}
+  .pn-hero{padding-top:10px}
+  .pn-bnr-view{border-radius:18px}
+  .pn-bnr-link:focus-visible{border-radius:18px}
+  .pn-bnr-bar{margin-top:8px;padding:0 2px;gap:8px}
+  .pn-bnr-note{font-size:11.5px}
+  .pn-bnr-btn{width:28px;height:28px}
+  .pn-bnr-count{min-width:38px;font-size:12px}
+  .pn-icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;margin-top:8px}
+  .pn-ico{gap:6px;padding-top:4px}
+  .pn-ico-disc{width:78px}
+  .pn-ico-label{font-size:12.5px}
+}
+@media (max-width:380px){
+  .pn-ico-disc{width:68px}
+  .pn-ico-label{font-size:11.5px}
+  .pn-bnr-note{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pn-bnr-track{transition:none}
+  .pn-ico{transition:none}
+  .pn-ico:hover{transform:none}
+}
