@@ -3,6 +3,27 @@
 미납·정지·유심 고민 상담부터 비대면 개통까지 한 페이지에서 이어지는 `개통하는 언니`의 랜딩페이지입니다.
 
 
+## 2026-12-23 (2) 원형 3D 퀵아이콘 6칸 멀티컬러 교체 (`index.html` · `preview.css` · `assets/quick-icons/*.webp`)
+
+피치-온-피치로 뭉개져 보이던 6개 퀵아이콘을 **선명한 멀티컬러 3D 클레이** + **쿨 라벤더/스카이 블루 디스크**로 교체했습니다 (커밋 `2e424a0`, 사용자 승인 "바로 멀티컬러로 교체해줘").
+
+- **아이콘 6종** (`assets/quick-icons/*.webp`, 320×320 RGBA WebP q90, 8~17KB — `images` CLI로 새로 만든 3D 클레이, 흰 배경 플러드필 제거 + 흰 프린지 디컨타미네이션, 오브젝트가 원 지름의 76% 채움):
+  | 메뉴 | 아이콘 |
+  |---|---|
+  | `셀프개통` | 딥 코랄-레드 스마트폰 + 에메랄드 그린 체크 배지 |
+  | `맞춤요금제` | 로열 블루 요금제 시트 + 스카이블루 돋보기 |
+  | `유심구매` | 민트/에메랄드 SIM 카드 + 메탈릭 골드 칩 |
+  | `방문센터` | 딥 네이비/인디고 지붕 매장 + 레드 위치 핀 |
+  | `요금충전` | 골든 앰버 지갑 + 금화 스택·번개 마크 |
+  | `자주묻는질문` | 바이올렛 퍼플 말풍선 + 순백 물음표 |
+- **디스크 배경** `.pn-ico-disc`: `radial-gradient(circle at 32% 24%, #FFFFFF 0%, #EAF0FF 46%, #D6E0FF 100%)` + 인셋 링 `rgba(99,102,241,.26)` + 인디고 글로우 섀도. 아이콘 `img`에 `drop-shadow(0 3px 3px rgba(30,41,59,.22))`로 접지 그림자. 호버 시 링·섀도 강화.
+- **라벨** `.pn-ico-label`: `clamp(13px,1.08vw,14px)` / 800 / `#1E293B` (모바일 390 13px, 380 이하 12px).
+- **캐시 버스팅**: 아이콘 `img src` 6개 모두 `?v=2`, `preview.css?v=2`.
+- **보존**: 배너 4장·캐러셀·STEP 1/2·링크 6개·FAQ·헤더·Cloudflare 비콘 변경 없음.
+- **롤백**: git tag `backup-before-multicolor-icons-2026-12-23` (커밋 `585e43e`) · `saebom/phoneunni-feedback-preview/backup-live-index-before-multicolor-icons-2026-12-23.html` (md5 `291adbb2bb2a38395d394fedee2717f8`).
+- **검증**: `saebom/phoneunni-feedback-preview/verify_live_multicolor_icons_2026-12-23.py` → `live-verify-2026-12-23/multicolor-icons/` (`live-desktop-hero.png` · `live-desktop-icons-crop.png` · `live-mobile-hero.png` · `live-mobile-icons-crop.png` · JSON) — PC 1440×900·모바일 390×844: HTTP 200 · 콘솔 0 · 가로 넘침 0 · 아이콘 6/6(320×320) · 배너 4/4 · 비콘 1 · `/saebom` 0.
+
+
 ## 2026-12-23 히어로 배너 캐러셀 4장 + 원형 3D 퀵아이콘 6칸 (`index.html` · `preview.css` · `preview.js`)
 
 N플랫폼 `개통언니` 페이지에서 고른 추천 배너 4장과 6개 빠른 메뉴를 **개통언니 코랄-피치 톤**으로 홈 최상단에 적용했습니다 (커밋 `da64fd0` → `43fd74a` → `141c58d`, 라이브 커밋 `141c58d`).
