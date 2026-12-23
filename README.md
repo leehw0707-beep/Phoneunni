@@ -3,6 +3,19 @@
 미납·정지·유심 고민 상담부터 비대면 개통까지 한 페이지에서 이어지는 `개통하는 언니`의 랜딩페이지입니다.
 
 
+## 2026-12-23 0.5초 탐색형 리뉴얼 (index.html만 교체)
+
+전우석(17년차 웹개발자) 피드백("텍스트만 많아서 읽기 힘들다 · 고객이 보고 싶은 정보만 첫 화면에 간결하게")을 반영해 **홈 `index.html`의 헤더·히어로·요금제 영역만 재구성**했습니다. 하위 페이지(`/plans`·`/centers`·`/blog/*`·`/guide/*`), `_redirects`, `netlify.toml`, 기존 CSS/JS(`styles.css`·`script.js`·`bp-finder.*`·`lead-reviews.*` 등)는 변경 없음.
+
+- **새 파일**: `preview.css`(시안 레이어 스타일) · `preview.js`(2선택 질문박스 토글) · `assets/unni-avatar.png` · `assets/unni-avatar-photo.png`
+- **헤더**: 9메뉴 → 4메뉴(`요금제`·`방문센터`·`셀프개통`·`1:1 문의`) + `카톡 상담` 버튼. 나머지 메뉴는 모바일 메뉴·푸터에 그대로 보존
+- **히어로**: 엠블럼 + 2줄 헤드라인 + 핵심숫자 칩 + **`간편인증서가 있으세요?` 2선택 질문박스**(`네, 있어요` → 셀프개통 결과 / `아뇨, 없어요` → 방문센터 75곳 결과 / `← 다시 고르기`) + 4칸 퀵타일
+- **아래 섹션**: 접수·상담 시간 타임라인 바 · 혜택 숫자 카드 3장 · 유심 카드 2장 · 요금제 3장 + `요금제 20종 더 보기` 접기 · `더 자세히` 접기 3개. 원문은 `<details>` 안에 그대로 보존
+- **주의**: 시안은 로컬 검색 노출 차단용 `noindex, nofollow` + `https://phoneunni.pages.dev/...` 절대 링크였음 → 라이브 반영 시 `index, follow` + 상대 경로(`/centers#list` 등)로 되돌림(`saebom/phoneunni-feedback-preview/prepare-live-index-2026-12-23.py`)
+- **채널톡**: 라이브에서 401을 내던 Channel.io 외부 로더 스크립트만 빠지고, `#ch-custom-launcher` 버튼·`channelio.css`는 유지(클릭 시 `__chBooted`가 false라 카톡 채널로 엶 — 라이브에서 이미 그렇게 동작하던 폴백)
+- **직전 상태(복구용)**: 커밋 `a5b85ee2900e8368b6bc07bce67f8ebfe581d200` · 백업 `saebom/phoneunni-feedback-preview/backup-live-index-before-deploy-2026-12-23.html`(md5 `2b0c0b12f52a8aca60d7a74fb2bcbbe9`)
+
+
 ## 2026-12-18 최종 마감 업그레이드 (v5)
 
 - **모바일 햄버거 메뉴**: 1200px 이하에서 상단 메뉴 대신 `#navToggle` + `#mobileMenu` 패널이 열립니다(9개 메뉴 + 문자·카톡 CTA + 접수 시간). 배경 클릭·Escape·링크 이동으로 닫히고, 열려 있는 동안 배경 스크롤이 잠깁니다. 1201px 이상에서는 자동으로 닫힙니다.
