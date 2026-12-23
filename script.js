@@ -78,7 +78,7 @@
     var card = document.getElementById('resultCard');
 
     var KAKAO = 'https://pf.kakao.com/_gTDxmX/chat';
-    var OPEN = 'https://www.n-telecom.co.kr/saebom';
+    var OPEN = 'https://www.n-telecom.co.kr/phoneunni';
     var MSAFER = 'https://www.msafer.or.kr';
 
     var ITEMS = {
@@ -220,7 +220,7 @@
     if (!diags.length) return;
 
     var KAKAO_D = 'https://pf.kakao.com/_gTDxmX/chat';
-    var OPEN_D = 'https://www.n-telecom.co.kr/saebom';
+    var OPEN_D = 'https://www.n-telecom.co.kr/phoneunni';
     var MSAFER_D = 'https://www.msafer.or.kr';
     var SMS_DEFAULT = 'sms:01056254465?body=' + encodeURIComponent(
       '[개통언니 개통·상담 예약]\n이름:\n문의 내용(신규/번호이동/미납·정지):\n희망 시간:'

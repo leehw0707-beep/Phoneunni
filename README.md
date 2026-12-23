@@ -97,7 +97,7 @@ gaetong-unni-site/
 | 이벤트 기간·혜택 | `#panel-kt` 안의 `.callout.event` |
 | FAQ | `#accordion` 안의 `.acc-item` |
 | 카카오톡 링크 | 모든 `https://pf.kakao.com/_gTDxmX/chat` |
-| 개통 페이지 링크 | 모든 `https://www.n-telecom.co.kr/saebom` |
+| 개통 페이지 링크 | 모든 `https://www.n-telecom.co.kr/phoneunni` |
 | 10초 자가진단 문항·판정 | `index.html`의 `#diag` 마크업 + `script.js`의 `initDiag` (질문·판정 문구) |
 | 거점 지역 카드 | `index.html`의 `#regions` 안 `.region-card` 7장 |
 | 지역 페이지 문구·동네·FAQ | `saebom/gaetong-unni-region-data.py` 수정 후 `python3 gaetong-unni-region-pages.py` 재생성 |
@@ -208,10 +208,10 @@ gaetong-unni-site/
 
 ## 확인한 자료 (2026.12.12 기준)
 
-- 앤텔레콤 인증 온라인 판매점 메인: https://www.n-telecom.co.kr/saebom
+- 앤텔레콤 인증 온라인 판매점 메인: https://www.n-telecom.co.kr/phoneunni
   - 추천 요금제 6종, 진행 중 이벤트 3건
-- 전체 요금제: https://www.n-telecom.co.kr/saebom/view/plan/phone_plan.aspx (K망 63종 / L망 15종)
-- 유심 구매·바로유심 판매처: https://www.n-telecom.co.kr/saebom/view/buyusim/buyusim_step1.aspx
+- 전체 요금제: https://www.n-telecom.co.kr/phoneunni/view/plan/phone_plan.aspx (K망 63종 / L망 15종)
+- 유심 구매·바로유심 판매처: https://www.n-telecom.co.kr/phoneunni/view/buyusim/buyusim_step1.aspx
   - 바로배송유심 5,500원 / 일반유심 6,600원 / NFC유심 8,800원, NFC 유심 3G 미지원
 
 ## 페이지에 넣은 사실과 주의점
@@ -260,7 +260,7 @@ Chrome · Edge · Safari · Samsung Internet 최신 버전 기준으로 확인�
 
 - **가이드 5종 신설**(`guide/<slug>/index.html`, 주소 `/guide/<slug>/`): `face-auth`(안면인증 7단계·접속 3가지·3회 실패 건너뛰기·실패 원인 8가지 표·FAQ 9) · `line-limit`(180일 한도표 내국인 3·외국인 2·법인 4회선, credit.or.kr 조회, 엠세이퍼 가입제한 09:00~22:00 해제) · `prepaid-cancel`(잔액 0원→15일 수신 전용→30일 후 자동해지=총 45일, 해지 방식별 재개통, 일시정지 하루 146원·연 2회·90일) · `extra-services`(KT망 부가서비스 8종 단가표·LG망 차이·해외로밍·신청/해지) · `esim`(아래).
 - **eSIM(`/guide/esim/`) — 현장 확인 반영**: **L망(LG U+) 선불·후불만 개통**(K망 eSIM 미지원) · 만 19세 이상 내국인 · **본인 명의 번호 보유자만**(타인 명의·타인 명의 유심 혼용 불가) · `*#06#` EID 확인 · 1폰 2번호 6대 활용 · 모델번호+OMD 일련번호 입력 + 발급비 2,750원 · Wi-Fi에서 프로파일 다운로드/QR 등록 · 주의사항(삭제≠해지, NFC 교통카드 미지원, 기변 재발급 2,750원, 동시 통화 불가 등).
-  - 상단 **개통 전 필수 조건 체크 4가지** → **원스톱 4단계 플로우**(① `*#06#` EID 확인 → ② L망(LG U+) 선택 → ③ [유심보유 → 유심유형: ESIM] → ④ 발급비 2,750원 결제·프로파일 다운로드) → 바로 아래 주 CTA **`⚡ 상담 없이 바로 eSIM 셀프개통 시작하기`**(`https://www.n-telecom.co.kr/saebom`, 새창, 전용 링크 안내) → 보조 버튼 `막힐 때만` 카톡/문자 문의.
+  - 상단 **개통 전 필수 조건 체크 4가지** → **원스톱 4단계 플로우**(① `*#06#` EID 확인 → ② L망(LG U+) 선택 → ③ [유심보유 → 유심유형: ESIM] → ④ 발급비 2,750원 결제·프로파일 다운로드) → 바로 아래 주 CTA **`⚡ 상담 없이 바로 eSIM 셀프개통 시작하기`**(`https://www.n-telecom.co.kr/phoneunni`, 새창, 전용 링크 안내) → 보조 버튼 `막힐 때만` 카톡/문자 문의.
   - 상단·하단에 "접수 전 카톡·문자로 단말기 및 현재 망 지원 여부를 먼저 확인해 드립니다" 안내.
 - **`/guide/errors/` 20종 → 42종**: 공통 12 · 안면인증 10 · K망(KT) 5 · L망(LG) 5 · K번호이동 5 · L번호이동 5. 필터 탭 7개(전체/공통/안면인증/K망(KT)/L망(LG)/K번호이동/L번호이동), 검색은 42종 전수 동작(real-time), 상단 **필독 블록**(안면인증 3분/10분, 아이폰 1회성 링크).
 - **연결**: 전 페이지 푸터에 `📚 가이드 모음` 허브(7링크) · `index.html`과 `/guide/self-open/`에 **eSIM 배너**(`#esim`, 4단계·후킹·주 CTA) · 각 가이드 하단에 관련 가이드 링크 · `sitemap.xml`에 5 URL 추가(`/guide/face-auth/` `/guide/line-limit/` `/guide/prepaid-cancel/` `/guide/extra-services/` `/guide/esim/`).
