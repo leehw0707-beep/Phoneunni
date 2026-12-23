@@ -3,6 +3,16 @@
 미납·정지·유심 고민 상담부터 비대면 개통까지 한 페이지에서 이어지는 `개통하는 언니`의 랜딩페이지입니다.
 
 
+## 2026-12-23 (3) 맞춤요금제 퀵아이콘 1개만 체크리스트 클립보드로 교체 (`ic-plans.webp` · `index.html`)
+
+기존 `맞춤요금제` 퀵아이콘(로열 블루 시트 + 돋보기)이 가까이서 보면 평면도/설계도처럼 보여 **딱 1개 아이콘만** 교체했습니다 (커밋 `0a62a9d`).
+
+- **새 `ic-plans.webp`** (320×320 RGBA WebP q90, 13,344B, md5 `fc114cfeeef3a7d67e08208397ba55cc`): 로열 블루 클립보드 클레이 + 흰 종이 위 **3줄 체크리스트(흰 라운드 바 + 작은 초록 체크)** + 우하단에 겹치는 **실버/스카이블루 돋보기**. 평면도·격자·글자 없음. 오브젝트가 원 지름의 76%(H 75.9% / W 70.9%) 채움, 흰 배경 플러드필 제거 + 흰 프린지 디컨타미네이션.
+- **캐시 버스팅**: `index.html`의 `ic-plans.webp?v=2` → `?v=3` 한 곳만 변경. 나머지 5개 아이콘(`?v=2`)·`preview.css?v=2`·배너 4장·링크·CF 비콘 무변경.
+- **롤백**: 직전 커밋 `6b26a8d` · 백업 `/workspace/.tmp/icons3/orig-ic-plans-v2.webp` (md5 `d4397d7e3c33d1c542083b63786c4b62`).
+- **검증**: `saebom/phoneunni-feedback-preview/verify_live_plans_icon_v3_2026-12-23.py` → `live-verify-2026-12-23/multicolor-icons/live-desktop-icons-crop-v3.png` · `live-mobile-icons-crop-v3.png` · `live-verification-plans-icon-v3-2026-12-23.json` — PC 1440×900·모바일 390×844: HTTP 200 · 콘솔 0 · 가로 넘침 0 · 아이콘 6/6(320×320) · 라이브 md5 6/6 로컬 일치 · CF 비콘 1.
+
+
 ## 2026-12-23 (2) 원형 3D 퀵아이콘 6칸 멀티컬러 교체 (`index.html` · `preview.css` · `assets/quick-icons/*.webp`)
 
 피치-온-피치로 뭉개져 보이던 6개 퀵아이콘을 **선명한 멀티컬러 3D 클레이** + **쿨 라벤더/스카이 블루 디스크**로 교체했습니다 (커밋 `2e424a0`, 사용자 승인 "바로 멀티컬러로 교체해줘").
