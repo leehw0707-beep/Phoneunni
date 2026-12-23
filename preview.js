@@ -92,7 +92,12 @@
     if (userPaused) stop(); else start();
   });
 
-  root.addEventListener('focusin', function () { focusIn = true; stop(); });
+  root.addEventListener('focusin', function (e) {
+    // 키보드 탐색(:focus-visible)일 때만 자동 넘김을 멈춤 — 마우스 클릭 후에는 계속 넘어감
+    var kb = false;
+    try { kb = !!(e.target && e.target.matches && e.target.matches(':focus-visible')); } catch (err) { kb = false; }
+    if (kb) { focusIn = true; stop(); }
+  });
   root.addEventListener('focusout', function () { focusIn = false; start(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
 
