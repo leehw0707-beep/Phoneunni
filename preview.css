@@ -569,3 +569,21 @@ body #ch-custom-launcher.ch-launcher{background:#B8432C}
   .pn-ico{transition:none}
   .pn-ico:hover{transform:none}
 }
+
+/* ---------- QA-FIX 2026-12-24: 히어로 직행 링크 + 360px 퀴즈 이름 잘림 0 ---------- */
+.pn-direct{
+  margin:14px 0 0;text-align:center;
+  font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em;line-height:1.5;
+}
+.pn-direct a{
+  color:var(--coral-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;
+  white-space:nowrap;
+}
+.pn-direct a:hover{color:var(--coral-deep)}
+.pn-direct a:focus-visible{outline:3px solid rgba(255,126,107,.6);outline-offset:3px;border-radius:4px}
+@media (max-width:640px){
+  .pn-direct{font-size:12.5px;margin-top:12px}
+}
+@media (max-width:390px){
+  .pn-q-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+}

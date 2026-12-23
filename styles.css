@@ -4139,3 +4139,26 @@ html.sms-modal-open, html.sms-modal-open body { overflow: hidden !important; }
   color: inherit;
 }
 .rml-chips a:hover { border-color: currentColor; }
+
+/* =========================================================
+   QA-FIX 2026-12-24 — #how 하단 CTA: reveal 대기 없이 즉시 선명 · 고대비 버튼 2개
+   ========================================================= */
+.how-cta{opacity:1 !important;transform:none !important;transition:none}
+.how-cta .how-cta-copy{min-width:0}
+.how-cta .how-cta-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.how-cta .how-cta-open{
+  background:linear-gradient(135deg,#C9432C 0%,#A83220 100%);
+  color:#fff;font-weight:800;border-color:rgba(255,255,255,.22);
+  box-shadow:0 10px 24px rgba(0,0,0,.32);
+}
+.how-cta .how-cta-open:hover{
+  transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.4);
+  background:linear-gradient(135deg,#D24A33 0%,#B83A24 100%);
+}
+.how-cta .how-cta-kakao{
+  background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.72);color:#fff;font-weight:700;
+}
+.how-cta .how-cta-kakao:hover{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
+@media (max-width:720px){
+  .how-cta .how-cta-actions{width:100%;flex-direction:column;align-items:stretch}
+}
