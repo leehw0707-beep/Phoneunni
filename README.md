@@ -3,6 +3,26 @@
 미납·정지·유심 고민 상담부터 비대면 개통까지 한 페이지에서 이어지는 `개통하는 언니`의 랜딩페이지입니다.
 
 
+## 2026-12-23 히어로 배너 캐러셀 4장 + 원형 3D 퀵아이콘 6칸 (`index.html` · `preview.css` · `preview.js`)
+
+N플랫폼 `개통언니` 페이지에서 고른 추천 배너 4장과 6개 빠른 메뉴를 **개통언니 코랄-피치 톤**으로 홈 최상단에 적용했습니다 (커밋 `da64fd0` → `43fd74a` → `141c58d`, 라이브 커밋 `141c58d`).
+
+- **배너 4장** `assets/hero-banners/*.webp` (1280×550, 34~121KB, 전부 즉시 로드)
+  | 슬라이드 | 배너 | 링크 | 하단 캡션 |
+  |---|---|---|---|
+  | 1 | 선불 최초 5G · L망 5G 선불 464 20GB+ (`banner-02-5g-prepaid.webp`) | `https://www.n-telecom.co.kr/phoneunni` (새 창) | L망 5G 선불 464(20GB+) · 5G 지원 휴대폰 필요 |
+  | 2 | KT망 네이버페이 후불 요금제 · 매달 5,000P (`banner-04-naverpay-postpaid.webp`) | `https://www.n-telecom.co.kr/phoneunni/view/plan/phone_plan.aspx` (새 창) | KT망 후불 네이버페이 요금제 · 매달 5,000P |
+  | 3 | L망 후불 100분 / 300분 15GB+ (`banner-05-lg-postpaid.webp`) | `https://www.n-telecom.co.kr/phoneunni/view/open/lg/step4.aspx` (새 창) | L망 후불 100분 · 300분 15GB+ |
+  | 4 | 안면인증으로 지키는 내 폰 (`banner-01-face-auth.webp`) | `/guide/face-auth/` | 안면인증으로 지키는 내 폰 · 7단계 가이드 |
+- **커서 제거**: 원본 캡처(`saebom/nplatform-banners-2026-12-23/banner-0*.png`) 우하단에 찍힌 마우스 커서(x 1204~1215, y 466~483)를 ①②④는 OpenCV Telea 인페인트, ⑤는 세로 폰 프레임 라인을 살리는 세로 복사로 제거 후 WebP(q86)로 저장.
+- **캐러셀**: `aspect-ratio:1280/550` · 5초 자동 넘김 · `‹ 1/4 › ❚❚` 컨트롤(배너 아래 별도 바, 아트 가림 없음) · 터치 스와이프(40px↑) · ←/→ 키 · 키보드 포커스(`:focus-visible`)에서만 일시정지 · 슬라이드별 캡션 `aria-live` · 비활성 슬라이드는 `aria-hidden`+`tabindex=-1`.
+- **원형 3D 퀵아이콘 6칸** `assets/quick-icons/*.webp` (320×320, 9~12KB, 오리지널 3D 클레이 6종 — 배경 제거 후 원형 그라데이션 디스크): `셀프개통`(N플랫폼 `/phoneunni`) · `맞춤요금제`(`/plans`) · `유심구매`(`#usim`) · `방문센터`(`/centers`) · `요금충전`(카톡 1:1 — 공개 계좌번호 노출 없음, N플랫폼 충전 페이지는 404 확인) · `자주묻는질문`(`#faq`). PC 6열(디스크 98px) · 모바일 390 3×2(78px).
+- **기존 4칸 퀵타일 → 2칸 보완**(`.pn-quick-2`: `10초 계산` · `언니 카톡 1:1`) — 위 6아이콘과 겹치던 요금제·유심 타일 제거.
+- **보존**: 헤더 4메뉴·카톡 버튼 · STEP 1/2 2선택 카드 · 접수시간 타임라인 · 75곳 마키 · 요금제·FAQ·접기 카드 · Cloudflare Web Analytics 비콘(자동 주입) · `/saebom` 링크 0 · `tel:` 0 · 금지어 0 · `n-telecom.co.kr/phoneunni` 링크 13곳.
+- **롤백**: git tag `backup-before-banner-icons-2026-12-23` (커밋 `a737b66`) · 백업 파일 `saebom/phoneunni-feedback-preview/backup-live-index-before-banner-icons-2026-12-23.html` (md5 `ba4f5080e5c3b69845f5886d3c457fda`).
+- **검증**: `saebom/phoneunni-feedback-preview/verify_live_banner_icons_2026-12-23.py` → `live-verify-2026-12-23/banner-icons/` — PC 1440×900 · 모바일 390×844: 콘솔 0 · 가로 넘침 0 · 이미지 10/10 · 자동 넘김 1/4→2/4 · 다음/이전 · 일시정지 5.7초 유지 · 스와이프 1/4→2/4 · STEP 네/아뇨 정상 · 비콘 1개.
+
+
 ## 2026-12-23 0.5초 탐색형 리뉴얼 (index.html만 교체)
 
 전우석(17년차 웹개발자) 피드백("텍스트만 많아서 읽기 힘들다 · 고객이 보고 싶은 정보만 첫 화면에 간결하게")을 반영해 **홈 `index.html`의 헤더·히어로·요금제 영역만 재구성**했습니다. 하위 페이지(`/plans`·`/centers`·`/blog/*`·`/guide/*`), `_redirects`, `netlify.toml`, 기존 CSS/JS(`styles.css`·`script.js`·`bp-finder.*`·`lead-reviews.*` 등)는 변경 없음.
