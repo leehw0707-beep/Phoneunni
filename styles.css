@@ -4162,3 +4162,20 @@ html.sms-modal-open, html.sms-modal-open body { overflow: hidden !important; }
 @media (max-width:720px){
   .how-cta .how-cta-actions{width:100%;flex-direction:column;align-items:stretch}
 }
+
+/* ===== SENVA credit badge 2026-12-24 START ===== */
+.senva-credit { margin-top: 14px; padding-bottom: 0; }
+.senva-credit-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; line-height: 1.2; letter-spacing: .02em;
+  color: rgba(198, 208, 222, .46);
+  text-decoration: none; white-space: nowrap;
+  transition: color .18s ease;
+}
+.senva-credit-link:hover,
+.senva-credit-link:focus-visible { color: rgba(220, 228, 238, .92); text-decoration: none; }
+.senva-credit-mark { flex: none; display: block; width: 12px; height: 12px; opacity: .78; transition: opacity .18s ease; }
+.senva-credit-link:hover .senva-credit-mark,
+.senva-credit-link:focus-visible .senva-credit-mark { opacity: 1; }
+.senva-credit-text b { font-weight: 700; letter-spacing: .05em; }
+/* ===== SENVA credit badge 2026-12-24 END ===== */
