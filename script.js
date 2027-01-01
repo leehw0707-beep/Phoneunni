@@ -1,6 +1,9 @@
 /* =========================================================
    개통하는 언니 — interactions
    ========================================================= */
+/* 2027-01-01 유입 꼬리표 — /inflow-tag.js (window.InflowTag) 가 문자·예약 본문 첫 줄에
+   [개통언니 · 언어 · 페이지] 를 붙인다. 스크립트가 없으면 원문 그대로 통과. */
+function inflowTag(text) { return window.InflowTag ? window.InflowTag.apply(text) : text; }
 (function () {
   'use strict';
 
@@ -223,7 +226,7 @@
     var OPEN_D = 'https://www.n-telecom.co.kr/phoneunni';
     var MSAFER_D = 'https://www.msafer.or.kr';
     var SMS_DEFAULT = 'sms:01056254465?body=' + encodeURIComponent(
-      '[개통언니 개통·상담 예약]\n이름:\n문의 내용(신규/번호이동/미납·정지):\n희망 시간:'
+      inflowTag('[개통언니 개통·상담 예약]\n이름:\n문의 내용(신규/번호이동/미납·정지):\n희망 시간:')
     );
 
     var B = {
@@ -489,7 +492,7 @@
     }
 
     function buildBody() {
-      return [
+      return inflowTag([
         '[개통언니 개통 자격진단]',
         '이름: ' + fieldValue('name'),
         '지역: ' + fieldValue('area'),
@@ -499,7 +502,7 @@
         '엠세이퍼 가입제한: ' + fieldValue('msafer'),
         '미납·스패머: ' + fieldValue('unpaid'),
         '희망 시간: ' + timeValue()
-      ].join('\n');
+      ].join('\n'));
     }
 
     function render() {
@@ -973,10 +976,10 @@
     });
 
     if (smsEl) {
-      var body = '[개통언니 개통예약]\n' +
+      var body = inflowTag('[개통언니 개통예약]\n' +
         '지역:' + region + '\n' +
         '방식(셀프/방문):\n' +
-        '통신망(KT/LG):';
+        '통신망(KT/LG):');
       smsEl.setAttribute('href', 'sms:' + useTel + '?body=' + encodeURIComponent(body));
       smsEl.textContent = tel.length >= 10 ? '📱 문자로 개통예약' : '📱 문자로 개통예약 (번호 입력 전)';
     }
@@ -1343,7 +1346,7 @@
     num = String(num || '').replace(/[^0-9+]/g, '');
     if (!num) num = DEFAULT_TEL;
     if (!body) body = DEFAULT_BODY;
-    return { tel: num, body: body };
+    return { tel: num, body: inflowTag(body) };
   }
 
   function formatTel(tel) {
