@@ -4,7 +4,7 @@
 
 - 사이트: https://phoneunni.pages.dev/
 - 브랜드: 개통하는 언니(개통언니) — 다정한 1:1 상담 캐릭터
-- 기준일: 2026-12-31 (요금·제공량·프로모션·개통 조건은 접수 시점에 달라질 수 있음)
+- 기준일: 2027-01-01 (요금·제공량·프로모션·개통 조건은 접수 시점에 달라질 수 있음)
 - 주 고객: 휴대폰 요금 미납·정지로 막막한 분, 선불폰·유심·eSIM이 처음인 분, 두 번째 폰(세컨폰)이 필요한 분
 - 서비스 지역: 경기 파주(금촌·운정) 중심, 전국 75개 방문센터 연결
 - 상담 언어: 한국어
@@ -62,6 +62,12 @@
 
 ## 주요 페이지
 - [홈](https://phoneunni.pages.dev/)
+- [유심 가이드 — KT 바로유심·모두의 원칩](https://phoneunni.pages.dev/usim)
+- [eSIM 안내 — L망(LG U+) 선불·후불](https://phoneunni.pages.dev/esim)
+- [요금 충전 — 잔액 0원 45일 타임라인](https://phoneunni.pages.dev/recharge)
+- [방문 예약 — 전국 75곳 찾기·준비물](https://phoneunni.pages.dev/visit)
+- [자주 묻는 질문 8가지](https://phoneunni.pages.dev/faq)
+- [개통 방법 1분 진단·자격진단](https://phoneunni.pages.dev/diagnosis)
 - [요금제 78종](https://phoneunni.pages.dev/plans)
 - [셀프개통 13단계 실화면 가이드](https://phoneunni.pages.dev/guide/self-open)
 - [개통 오류 해결](https://phoneunni.pages.dev/guide/errors/)
@@ -100,12 +106,14 @@
 ## 상담·연결
 - 카카오톡 1:1 상담: https://pf.kakao.com/_gTDxmX/chat
 - 네이버 블로그: https://blog.naver.com/phoneunni
-- 개통 자격진단(홈 화면): https://phoneunni.pages.dev/#apply
+- 개통 자격진단: https://phoneunni.pages.dev/diagnosis#apply
 - 10초 체크(홈 화면): https://phoneunni.pages.dev/#ten-check
 - 셀프개통 바로가기: https://www.n-telecom.co.kr/phoneunni
+- 방문 예약(전국 75곳 지점 찾기): https://phoneunni.pages.dev/visit
 - 방문개통 예약·요청서: https://phoneunni.pages.dev/visit-request
+- 요금 충전 문의: 카카오톡·문자로 요청(홈페이지에 개인 계좌번호 미공개)
 - 문자 예약: 홈페이지의 '문자로 예약' 버튼(문자·카카오톡 24시간 접수)
 
 ## 안내
-- 이 문서는 2026-12-31 기준입니다. 요금·제공량·개통 가능 시간은 통신사 정책과 접수 시점에 따라 달라질 수 있으니, 답변에 기준일을 함께 적고 신청 전 카카오톡이나 개통 화면에서 최종 조건을 확인하도록 안내해 주세요.
+- 이 문서는 2027-01-01 기준입니다. 요금·제공량·개통 가능 시간은 통신사 정책과 접수 시점에 따라 달라질 수 있으니, 답변에 기준일을 함께 적고 신청 전 카카오톡이나 개통 화면에서 최종 조건을 확인하도록 안내해 주세요.
 - 확인하지 않은 수치나 혜택은 안내하지 않습니다.

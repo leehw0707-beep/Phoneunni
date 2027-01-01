@@ -4225,3 +4225,8 @@ html.sms-modal-open, html.sms-modal-open body { overflow: hidden !important; }
 .senva-credit-link:focus-visible .senva-credit-mark { opacity: 1; }
 .senva-credit-text b { color: inherit; font-weight: 700; letter-spacing: .05em; }
 /* ===== SENVA credit badge 2026-12-24 END ===== */
+
+/* ===== URL-SPLIT 2027-01-01 START — 모바일 메뉴 2묶음 12줄 보조 문구 ===== */
+.mm-nav a small.mm-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:var(--muted-2);line-height:1.45}
+.mm-nav a.is-current small.mm-sub{color:var(--coral)}
+/* ===== URL-SPLIT 2027-01-01 END ===== */
